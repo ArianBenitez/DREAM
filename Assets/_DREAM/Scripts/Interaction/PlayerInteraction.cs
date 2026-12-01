@@ -10,6 +10,9 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private TMP_Text interactionPrompt;     // El aviso del HUD
     [SerializeField] private ItemCard itemCard;              // La ficha 2D
     [SerializeField] private PlayerMovement playerMovement;  // Cuando abres la ficha de algún objeto se desactiva el movimiento
+    [SerializeField] private LayerMask capasRayo = Physics.DefaultRaycastLayers; // Capas que ve el rayo. Se quita la del jugador 
+                                                                                 // para que no choque con su propia cápusla
+
 
     private Interactable currentInteractable;  // lo que miras en el fotograma actual
     private Interactable previousInteractable; // lo que mirabas en el anterior fotograma, para no volver a pintar el aviso
@@ -74,7 +77,7 @@ public class PlayerInteraction : MonoBehaviour
     // Lanza un rayo desde la cámara hacia delante y devuelve el primer objeto con el componente Interactable con el que choca
     private Interactable FindInteractable()
     {
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactionDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactionDistance, capasRayo, QueryTriggerInteraction.Ignore))
         {
             // Solo nos interesan los objetos interactuables
             if (hit.collider.TryGetComponent(out Interactable interactable))
