@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 // Va en el HUD. Guarda las herramientas que puede llevar el jugador y pinta la rueda del inventario como la rueda de un teléfono
 // antiguo.
@@ -15,14 +16,18 @@ public class Inventario : MonoBehaviour
     [SerializeField] private float radio = 0.385f;        // Distancia de cada casilla al centro del inventario
     [SerializeField] private float anchoCasilla = 0.179f; // Ancho de la casilla
     [SerializeField] private float anguloTope = 140f;     // Dónde está el tope, en grados desde arriba
-    [SerializeField] private float velocidadGiro = 540f;  // Grados por segundo
     [SerializeField] private int maximo = 6;              // número máx de objetos en el inventario
+    [SerializeField] private float duracionGiro = 0.35f;  // Segundos que tarda cada giro 
+    [FormerlySerializedAs("crv")]
+    [SerializeField] private AnimationCurve curvaGiro;    // Cuánto ha avanzado el giro (0 a 1) según el tiempo (0 a 1)
 
     private readonly List<Sprite> herramientas = new List<Sprite>(); // Los iconos de las herramientas que llevamos
     private readonly List<RectTransform> copias = new List<RectTransform>(); // Las casillas de la rueda
     private int activa; // Posición en la lista de la herramienta activa
     private float giro; // Lo girada que está la rueda en ese momento
     private float giroObjetivo; // Lo girada que tiene que acabar
+    private float giroInicio; // Desde dónde arranca el giro actual
+    private float tiempoGiro = 1f; // Lo que lleva del giro, de 0 a 1. Con 1 el inventario está quieto.
 
     private void Start()
     {
@@ -32,11 +37,14 @@ public class Inventario : MonoBehaviour
 
     private void Update()
     {
-        // Mientras no haya llegado a su posición objetivo, la rueda avanza un poco cada frame
-        if (giro != giroObjetivo)
+        // Mientras el giro no ha terminado, avanza el tiempo
+        if (tiempoGiro < 1f)
         {
-            giro = Mathf.MoveTowards(giro, giroObjetivo, velocidadGiro * Time.deltaTime);
-            Colocar();    
+            tiempoGiro = Mathf.Min(tiempoGiro + Time.deltaTime / duracionGiro, 1f);
+            // Si la curva está vacía, el giro avanza igual todo el rato
+            float avance = curvaGiro.length > 0 ? curvaGiro.Evaluate(tiempoGiro) : tiempoGiro;
+            giro = Mathf.LerpUnclamped(giroInicio, giroObjetivo, avance); // Permite pasarse un poco de 1, para crear ese rebote ligero
+            Colocar();
         }
         
         // Con 0 herramientas el % daría error y con 1 no hay a cuál cambiar
@@ -46,8 +54,11 @@ public class Inventario : MonoBehaviour
         {
             // Pasa a la siguiente. El % hace que después de la última vuelva a la 0
             activa = (activa + 1) % herramientas.Count;
+            giroInicio = giro; // Sale desde donde esté, aunque el giro anterior no haya acabado
             giroObjetivo += 360f / herramientas.Count; // Siempre suma, así la rueda gira siempre hacia el mismo lado
+            tiempoGiro = 0f;
             icono.sprite = herramientas[activa];
+
         }
     }
 
@@ -87,6 +98,7 @@ public class Inventario : MonoBehaviour
         // 4. Girar la rueda de golpe hasta dejar la activa debajo del tope
         giroObjetivo = 360f / n * activa;
         giro = giroObjetivo;
+        tiempoGiro = 1f; // Colocada de golpe, no hay giro pendiente
         Colocar();
 
         // 5. Poner en el centro el icono de la herramienta activa
