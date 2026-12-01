@@ -16,6 +16,8 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private float verticalVelocity;
     private float pitch; //rotacion vertical acumulada de la camara
+    
+    public bool PuedeAndar { get; set; } = true; // La polaroid lo apaga mientras se apunta para poder mirar pero no andar
 
     private void Awake()
     {
@@ -57,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-        Vector2 input = ReadMoveInput();
+        Vector2 input = PuedeAndar ? ReadMoveInput() : Vector2.zero;
         Vector3 direction = transform.right * input.x + transform.forward * input.y;
 
         //Un ligero empujon hacia abajo para que no vaya dando saltitos

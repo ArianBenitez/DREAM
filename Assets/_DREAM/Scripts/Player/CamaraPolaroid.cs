@@ -9,8 +9,11 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private LayerMask capaOculta;   // Lo que solo se ve por el visor
     [SerializeField] private GameObject visor;       // El marco del HUD
     [SerializeField] private PlayerMovement jugador; // Si está desactivado no funciona la polaroid
+    [SerializeField] private Inventario inventario;  // Si está solo se apunta con la cámara activa 
+    [SerializeField] private Sprite icono;           // El icono de la cámara en el inventario
 
     private bool apuntando;
+    public bool Apuntando => apuntando; // Lo lee PlayerInteraction para no interactuar mientras se apunta
 
     private void Start()
     {
@@ -22,7 +25,8 @@ public class CamaraPolaroid : MonoBehaviour
     private void Update()
     {
         bool clicDerecho = Mouse.current != null && Mouse.current.rightButton.isPressed;
-        bool puede = jugador.enabled && Cursor.lockState == CursorLockMode.Locked;
+        bool tieneCamara = inventario == null || inventario.Activa == icono; // Sin inventario funciona como en Mecanica_Polaroid
+        bool puede = jugador.enabled && Cursor.lockState == CursorLockMode.Locked && tieneCamara;
         bool quiereApuntar = clicDerecho && puede;
 
         // Solo hacemos algo cuando cambia, no en cada frame
@@ -30,6 +34,7 @@ public class CamaraPolaroid : MonoBehaviour
         apuntando = quiereApuntar;
 
         visor.SetActive(apuntando);
+        jugador.PuedeAndar = !apuntando;
 
         if (apuntando)
         {

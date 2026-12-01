@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
+using Unity.VisualScripting;
 
 // Va en la cámara del jugador. Mira qué objeto tiene delante, enseña el texto "Pulsa Clic Izquierdo para..." y,
 // le dice a ese objeto que ejecute lo que tiene en On Interact
@@ -12,7 +13,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;  // Cuando abres la ficha de algún objeto se desactiva el movimiento
     [SerializeField] private LayerMask capasRayo = Physics.DefaultRaycastLayers; // Capas que ve el rayo. Se quita la del jugador 
                                                                                  // para que no choque con su propia cápusla
-
+    [SerializeField] private CamaraPolaroid polaroid;        // Mientras se apunta no se interactúa
 
     private Interactable currentInteractable;  // lo que miras en el fotograma actual
     private Interactable previousInteractable; // lo que mirabas en el anterior fotograma, para no volver a pintar el aviso
@@ -32,6 +33,14 @@ public class PlayerInteraction : MonoBehaviour
             }
             return;
         } 
+
+        // Apuntando con la polaroid el clic izquierdo es para hacer la foto, no para interactuar
+        if (polaroid != null && polaroid.Apuntando)
+        {
+            currentInteractable = null;
+            UpdatePrompt();
+            return;
+        }
 
         currentInteractable = FindInteractable();
         UpdatePrompt();
