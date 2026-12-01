@@ -1804,6 +1804,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70bb252090d1f50499d67166fa1da9a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventario
+  jugador: {fileID: 713928429}
   rueda: {fileID: 1135281917}
   casillas: {fileID: 1589333007}
   casillaBase: {fileID: 942714343}

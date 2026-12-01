@@ -9,6 +9,7 @@ using UnityEngine.Serialization;
 // Con Q la rueda gira para pasar a la siguiente.
 public class Inventario : MonoBehaviour
 {
+    [SerializeField] private PlayerMovement jugador;      // Si está apagado hay una interfaz abierta y la Q no funciona
     [SerializeField] private GameObject rueda;            // La rueda que representa el inventario
     [SerializeField] private RectTransform casillas;      // Guarda las copias de las casillas
     [SerializeField] private RectTransform casillaBase;   // La casilla que contiene cada objeto en el inventario, se copia para cada objeto
@@ -50,7 +51,7 @@ public class Inventario : MonoBehaviour
         // Con 0 herramientas el % daría error y con 1 no hay a cuál cambiar
         if (herramientas.Count < 2) return;
 
-        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
+        if ((jugador == null || jugador.enabled) && Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
         {
             // Pasa a la siguiente. El % hace que después de la última vuelva a la 0
             activa = (activa + 1) % herramientas.Count;

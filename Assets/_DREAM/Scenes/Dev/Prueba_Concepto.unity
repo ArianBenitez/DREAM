@@ -4110,9 +4110,9 @@ RectTransform:
   m_Children:
   - {fileID: 1773346585}
   - {fileID: 808760282}
-  - {fileID: 1108028669}
   - {fileID: 1135281918}
   - {fileID: 2041759560}
+  - {fileID: 1108028669}
   - {fileID: 1042696876}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4133,6 +4133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70bb252090d1f50499d67166fa1da9a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventario
+  jugador: {fileID: 713928429}
   rueda: {fileID: 1135281917}
   casillas: {fileID: 1589333007}
   casillaBase: {fileID: 942714343}
