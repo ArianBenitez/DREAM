@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 4818636}
   - component: {fileID: 4818635}
   - component: {fileID: 4818639}
+  - component: {fileID: 4818640}
   m_Layer: 0
   m_Name: Herramienta_Suelo
   m_TagString: Untagged
@@ -248,22 +249,10 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1538510436}
-        m_TargetAssemblyTypeName: Inventario, Assembly-CSharp
+      - m_Target: {fileID: 4818640}
+        m_TargetAssemblyTypeName: Recoger, Assembly-CSharp
         m_MethodName: Coger
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 21300000, guid: bdd88a6ddad742a4988352ff0714540d, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 4818634}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -272,6 +261,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4818640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4818634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80c3fb4572b00244a789840c2b9591f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Recoger
+  inventario: {fileID: 1538510436}
+  icono: {fileID: 21300000, guid: bdd88a6ddad742a4988352ff0714540d, type: 3}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,6 +415,7 @@ GameObject:
   - component: {fileID: 345553730}
   - component: {fileID: 345553729}
   - component: {fileID: 345553733}
+  - component: {fileID: 345553734}
   m_Layer: 0
   m_Name: Herramienta_Hacha
   m_TagString: Untagged
@@ -528,22 +532,10 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1538510436}
-        m_TargetAssemblyTypeName: Inventario, Assembly-CSharp
+      - m_Target: {fileID: 345553734}
+        m_TargetAssemblyTypeName: Recoger, Assembly-CSharp
         m_MethodName: Coger
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 21300000, guid: 20066f1efa7916e46892fb493ae7176a, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 345553728}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -552,6 +544,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &345553734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345553728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80c3fb4572b00244a789840c2b9591f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Recoger
+  inventario: {fileID: 1538510436}
+  icono: {fileID: 21300000, guid: 20066f1efa7916e46892fb493ae7176a, type: 3}
 --- !u!1 &510947897
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,6 +1247,9 @@ MonoBehaviour:
   interactionPrompt: {fileID: 808760283}
   itemCard: {fileID: 1108028672}
   playerMovement: {fileID: 713928429}
+  capasRayo:
+    serializedVersion: 2
+    m_Bits: 4294967291
 --- !u!1 &1082504839
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,6 +1338,7 @@ GameObject:
   - component: {fileID: 1100443925}
   - component: {fileID: 1100443924}
   - component: {fileID: 1100443928}
+  - component: {fileID: 1100443929}
   m_Layer: 0
   m_Name: Herramienta_Cables
   m_TagString: Untagged
@@ -1445,22 +1455,10 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1538510436}
-        m_TargetAssemblyTypeName: Inventario, Assembly-CSharp
+      - m_Target: {fileID: 1100443929}
+        m_TargetAssemblyTypeName: Recoger, Assembly-CSharp
         m_MethodName: Coger
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 21300000, guid: 70ff796c7d49daa44af7858d5141f879, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1100443923}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1469,6 +1467,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1100443929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100443923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80c3fb4572b00244a789840c2b9591f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Recoger
+  inventario: {fileID: 1538510436}
+  icono: {fileID: 21300000, guid: 70ff796c7d49daa44af7858d5141f879, type: 3}
 --- !u!1 &1108028668
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,9 +1811,9 @@ MonoBehaviour:
   radio: 0.385
   anchoCasilla: 0.179
   anguloTope: 140
-  velocidadGiro: 540
   maximo: 6
-  crv:
+  duracionGiro: 0.35
+  curvaGiro:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -2070,6 +2082,7 @@ GameObject:
   - component: {fileID: 2025026924}
   - component: {fileID: 2025026923}
   - component: {fileID: 2025026927}
+  - component: {fileID: 2025026928}
   m_Layer: 0
   m_Name: Herramienta_Llave
   m_TagString: Untagged
@@ -2186,22 +2199,10 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1538510436}
-        m_TargetAssemblyTypeName: Inventario, Assembly-CSharp
+      - m_Target: {fileID: 2025026928}
+        m_TargetAssemblyTypeName: Recoger, Assembly-CSharp
         m_MethodName: Coger
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 21300000, guid: 2faa6bd9d6ce2364b8a9ea999f0d305f, type: 3}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Sprite, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2025026922}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2210,6 +2211,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2025026928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025026922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a80c3fb4572b00244a789840c2b9591f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Recoger
+  inventario: {fileID: 1538510436}
+  icono: {fileID: 21300000, guid: 2faa6bd9d6ce2364b8a9ea999f0d305f, type: 3}
 --- !u!1001 &2041759559
 PrefabInstance:
   m_ObjectHideFlags: 0

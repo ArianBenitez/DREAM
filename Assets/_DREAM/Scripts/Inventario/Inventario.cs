@@ -62,12 +62,26 @@ public class Inventario : MonoBehaviour
         }
     }
 
-    // La llama el objeto al cogerlo, desde el On Interact del Inspector
-    public void Coger(Sprite sprite)
+    public Sprite Activa => herramientas.Count > 0 ? herramientas[activa] : null; // El icono de la herramienta activa, 
+                                                                                  // o null si no llevas nada
+    
+    // La llama Recoger. Devuelve si ha entrado, para que el objeto sepa si desaparecer o no
+    public bool Anadir(Sprite sprite)
     {
-        if (herramientas.Count >= maximo) return;
+        if (herramientas.Count >= maximo) return false;
         herramientas.Add(sprite);
         activa = herramientas.Count - 1; // La recién cogida pasa a ser la activa
+        Pintar();
+        return true;
+    }
+
+    // Quita la herramienta activa, por ejemplo los cables al usarlos
+    public void GastarActiva()
+    {
+        if (herramientas.Count == 0) return;
+        herramientas.RemoveAt(activa);
+        // Pasa a activa la que ocupa ahora su sitio. Si era la última de la lista, la anterior
+        if (activa >= herramientas.Count) activa = Mathf.Max(herramientas.Count - 1, 0);
         Pintar();
     }
 
