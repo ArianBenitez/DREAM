@@ -16,6 +16,7 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private Image flash;                 // Imagen blanca a pantalla completa del HUD
     [SerializeField] private float duracionFlash = 0.25f; // Segundos que tarda en desaparecer
     [SerializeField] private int tamanoFoto = 512;        // La imagen es cuadrada de 512x512
+    [SerializeField, Tooltip("Donde se guardan las fotos. Sin álbum, la foto se hace pero no se guarda")] private Album album;
 
     private bool apuntando;
     private float flashRestante; // lo que le queda al flash
@@ -65,8 +66,8 @@ public class CamaraPolaroid : MonoBehaviour
         camara.targetTexture = null;
         camara.ResetAspect(); // Vuelve a la proporción de la pantalla después de la foto cuadrada
 
-        Debug.Log("Foto hecha"); // TEMPORAL HASTA TENER EL ÁLBUM
-        Destroy(foto);
+        if (album != null) album.Guardar(foto);
+        else Destroy(foto);
 
         if (flash != null) flashRestante = duracionFlash;
     }
