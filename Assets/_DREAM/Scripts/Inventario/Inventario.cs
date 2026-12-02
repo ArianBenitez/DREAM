@@ -9,15 +9,19 @@ using UnityEngine.Serialization;
 // Con Q la rueda gira para pasar a la siguiente.
 public class Inventario : MonoBehaviour
 {
-    [SerializeField] private PlayerMovement jugador;      // Si está apagado hay una interfaz abierta y la Q no funciona
+    private PlayerMovement jugador;      // Si está apagado hay una interfaz abierta y la Q no funciona
+
+    [Space(5), Header("Referencias"), Space(3)]
     [SerializeField] private GameObject rueda;            // La rueda que representa el inventario
     [SerializeField] private RectTransform casillas;      // Guarda las copias de las casillas
     [SerializeField] private RectTransform casillaBase;   // La casilla que contiene cada objeto en el inventario, se copia para cada objeto
     [SerializeField] private Image icono;                 // El icono grande del centro que representa el objeto seleccionado
+
+    [Space(5), Header("Parámetros"), Space(3)]
     [SerializeField] private float radio = 0.385f;        // Distancia de cada casilla al centro del inventario
     [SerializeField] private float anchoCasilla = 0.179f; // Ancho de la casilla
     [SerializeField] private float anguloTope = 140f;     // Dónde está el tope, en grados desde arriba
-    [SerializeField] private int maximo = 6;              // número máx de objetos en el inventario
+    [SerializeField, Tooltip("Número máx de objetos en el inventario")] private int maximo = 6;              // número máx de objetos en el inventario
     [SerializeField] private float duracionGiro = 0.35f;  // Segundos que tarda cada giro 
     [FormerlySerializedAs("crv")]
     [SerializeField] private AnimationCurve curvaGiro;    // Cuánto ha avanzado el giro (0 a 1) según el tiempo (0 a 1)
@@ -32,6 +36,8 @@ public class Inventario : MonoBehaviour
 
     private void Start()
     {
+
+        jugador = FindAnyObjectByType<PlayerMovement>();
         casillaBase.gameObject.SetActive(false);
         Pintar();
     }
