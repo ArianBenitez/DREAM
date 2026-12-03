@@ -15,11 +15,13 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private Sprite icono;                // El icono de la cámara en el inventario
     [SerializeField] private Image flash;                 // Imagen blanca a pantalla completa del HUD
     [SerializeField] private float duracionFlash = 0.25f; // Segundos que tarda en desaparecer
+    [SerializeField, Tooltip("Segundos que hay que esperar entre una foto y la siguiente")] private float recarga = 1f;
     [SerializeField] private int tamanoFoto = 512;        // La imagen es cuadrada de 512x512
     [SerializeField, Tooltip("Donde se guardan las fotos. Sin álbum, la foto se hace pero no se guarda")] private Album album;
 
     private bool apuntando;
     private float flashRestante; // lo que le queda al flash
+    private float recargaRestante; // Lo que falta para poder hacer otra foto
     public bool Apuntando => apuntando; // Lo lee PlayerInteraction para no interactuar mientras se apunta
 
     private void Start()
@@ -36,8 +38,9 @@ public class CamaraPolaroid : MonoBehaviour
         bool puede = jugador.enabled && Cursor.lockState == CursorLockMode.Locked && tieneCamara;
         bool quiereApuntar = clicDerecho && puede;
 
-        // Apuntando, el clic izquierdo hace la foto
-        if (apuntando && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) HacerFoto();
+        // Apuntando, el clic izquierdo hace la foto si la cámara ya ha recargado
+        if (apuntando && recargaRestante <= 0f && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) HacerFoto();
+        Recargar();
         ApagarFlash();
 
         // Solo hacemos algo cuando cambia, no en cada frame
@@ -66,10 +69,11 @@ public class CamaraPolaroid : MonoBehaviour
         camara.targetTexture = null;
         camara.ResetAspect(); // Vuelve a la proporción de la pantalla después de la foto cuadrada
 
-        if (album != null) album.Guardar(foto);
+        if (album != null) album.MostrarFoto(foto);
         else Destroy(foto);
 
         if (flash != null) flashRestante = duracionFlash;
+        recargaRestante = recarga;
     }
 
     // Baja la opacidad del flash hasta que desaparece
@@ -81,5 +85,11 @@ public class CamaraPolaroid : MonoBehaviour
         Color color = flash.color;
         color.a = Mathf.Max(flashRestante / duracionFlash, 0f);
         flash.color = color;
+    }
+
+    // Cuenta atrás hasta que se puede volver a hacer una foto
+    private void Recargar()
+    {
+        if (recargaRestante > 0f) recargaRestante -= Time.deltaTime;
     }
 }

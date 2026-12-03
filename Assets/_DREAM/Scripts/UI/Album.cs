@@ -9,6 +9,8 @@ public class Album : MonoBehaviour
     [SerializeField, Tooltip("El panel del álbum. Empieza apagado")] private GameObject panel;
     [SerializeField, Tooltip("Las imágenes donde se ve cada foto, en orden")] private RawImage[] huecos;
     [SerializeField, Tooltip("El texto que indica que has llegado al límite de imágenes")] private GameObject aviso;
+    [SerializeField, Tooltip("El panel de la vista previa para decidir si se descarta o se guarda")] private GameObject vistaPrevia;
+    [SerializeField, Tooltip("La imagen de la vista previa")] private RawImage fotoPrevia;
 
     [Header("Jugador")]
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerMovement jugador;
@@ -23,6 +25,7 @@ public class Album : MonoBehaviour
         panel.SetActive(false);
         aviso.SetActive(false);
         foreach (RawImage hueco in huecos) hueco.enabled = false; // Los huecos vacíos no enseñan nada
+        vistaPrevia.SetActive(false);
     }
 
     // En LateUpdate, como en PlayerInteraction, el ESC que cierra el álbum
@@ -41,12 +44,39 @@ public class Album : MonoBehaviour
         }
     }
 
-    // La llama la polaroid al hacer una foto
-    public void Guardar(Texture foto)
+    // La llama la polaroid al hacer una foto. Se muestra y se decide que hacer con ella
+    public void MostrarFoto(Texture foto)
     {
+        pendiente = foto;
+        fotoPrevia.texture = foto;
+        vistaPrevia.SetActive(true);
+        PararJuego();
+    }
+
+    // Botón Guardar de la vista previa
+    public void GuardarFoto()
+    {
+        vistaPrevia.SetActive(false);
+
         RawImage libre = BuscarHuecoLibre();
-        if(libre != null) Colocar(libre, foto);
-        else PedirQueElija(foto);
+        if (libre != null)
+        {
+            Colocar(libre, pendiente);
+            pendiente = null; // Ya está en el álbum y deja de estar pendiente
+            panel.SetActive(true);
+        }
+        else
+        {
+            PedirQueElija();
+        }
+    }
+
+    // Botón Descartar de la vista previa
+    public void DescartarFoto()
+    {
+        vistaPrevia.SetActive(false);
+        DescartarPendiente();
+        ReanudarJuego();
     }
 
     // La llama el botón de cada hueco, con un número empezando por 0
@@ -69,10 +99,9 @@ public class Album : MonoBehaviour
         return null; // Álbum lleno
     }
 
-    // Con el álbum lleno, la foto espera y se abre el álbum para que descartes una foto
-    private void PedirQueElija(Texture foto)
+    // Con el álbum lleno se abre el álbum para que descartes una foto
+    private void PedirQueElija()
     {
-        pendiente = foto;
         aviso.SetActive(true);
         Abrir();
     } 
