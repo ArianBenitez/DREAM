@@ -11239,7 +11239,9 @@ PrefabInstance:
     - target: {fileID: 6435174378698128365, guid: eb6cf3f2272030b4293e52c5890c5706, type: 3}
       propertyPath: m_text
       value: "<b>WASD</b>  moverse\n<b>Rat\xF3n</b>  mirar\n<b>Clic izquierdo</b> 
-        coger objeto\n<b>Q</b>  cambiar objeto \n<b>F1</b>  volver al men\xFA"
+        interactuar\n<b>Q</b>  cambiar objeto\n<b>Clic derecho</b>  apuntar con la
+        c\xE1mara\n<b>Clic izquierdo apuntando</b>  hacer foto\n<b>Tab</b>  \xE1lbum\n<b>Esc</b> 
+        cerrar\n<b>F1</b>  volver al men\xFA"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

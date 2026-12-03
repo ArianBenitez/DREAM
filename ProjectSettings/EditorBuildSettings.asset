@@ -5,9 +5,6 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/_DREAM/Scenes/Dev/Dev_Playground.unity
-    guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/_DREAM/Scenes/Dev/Menu_Prototipos.unity
     guid: 31de34ff567324748870f0240cb4acaa
@@ -23,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_DREAM/Scenes/Dev/Mecanica_Inventario.unity
     guid: 47ff477c17e3d2045b19e365e58694a8
+  - enabled: 1
+    path: Assets/_DREAM/Scenes/Dev/Prueba_Concepto.unity
+    guid: 460b82c1914072f4b8ec7554bf36f91d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
