@@ -16,6 +16,7 @@ public class Album : MonoBehaviour
     [Header("Vista en grande")]
     [SerializeField, Tooltip("El panel que enseña una foto del álbum en grande, con la papelera y la X")] private GameObject vistaGrande;
     [SerializeField, Tooltip("La imagen de la foto en grande")] private RawImage fotoGrande;
+    [SerializeField, Tooltip("La confirmación de si de verdad quieres descartar la foto")] private GameObject panelPreguntaTirar;
 
     [Header("Jugador")]
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerMovement jugador;
@@ -33,6 +34,7 @@ public class Album : MonoBehaviour
         foreach (RawImage hueco in huecos) hueco.enabled = false; // Los huecos vacíos no enseñan nada
         vistaPrevia.SetActive(false);
         vistaGrande.SetActive(false);
+        panelPreguntaTirar.SetActive(false);
     }
 
     // En LateUpdate, como en PlayerInteraction, el ESC que cierra el álbum
@@ -47,6 +49,7 @@ public class Album : MonoBehaviour
         }
         else if (Abierto && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            if (panelPreguntaTirar.activeSelf) CancelarTirar();
             if (vistaGrande.activeSelf) CerrarVista();
             else Cerrar();
         }
@@ -99,17 +102,30 @@ public class Album : MonoBehaviour
     // Botón X de la vista en grande
     public void CerrarVista()
     {
+        panelPreguntaTirar.SetActive(false);
         vistaGrande.SetActive(false);
         viendo = -1;
     }
 
-    // Botón papelera de la vista en grande. Con el álbum lleno, la foto nueva ocupa el hueco que queda libre
+    // Botón Sí de la confirmación. Con el álbum lleno, la foto nueva ocupa el hueco que queda libre
     public void TirarFoto()
     {
         RawImage hueco = huecos[viendo];
         Vaciar(hueco);
         if (pendiente != null) ColocarPendiente(hueco);
         CerrarVista();
+    }
+
+    // Botón papelera de la vista en grande. Confirmación antes de descartar la foto.
+    public void PreguntarTirar()
+    {
+        panelPreguntaTirar.SetActive(true);
+    }
+
+    // Botón Cancelar de la pregunta
+    public void CancelarTirar()
+    {
+        panelPreguntaTirar.SetActive(false);
     }
 
     private RawImage BuscarHuecoLibre()
