@@ -5125,7 +5125,9 @@ MonoBehaviour:
   flash: {fileID: 790271559}
   duracionFlash: 0.25
   recarga: 1
-  tamanoFoto: 512
+  anchoFoto: 676
+  altoFoto: 638
+  altoVentanaVisor: 985
   album: {fileID: 1538510438}
 --- !u!1 &1011938406
 GameObject:

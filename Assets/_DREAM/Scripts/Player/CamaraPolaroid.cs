@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // Va en la cámara del jugador. Con el clic derecho mantenido se apunta con la polaroid, 
 // sale el marco del visor y la cámara dibuja también la capa oculta
 public class CamaraPolaroid : MonoBehaviour
-{
+{   
     [SerializeField] private Camera camara;
     [SerializeField] private LayerMask capaOculta;        // Lo que solo se ve por el visor
     [SerializeField] private GameObject visor;            // El marco del HUD
@@ -16,7 +16,10 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private Image flash;                 // Imagen blanca a pantalla completa del HUD
     [SerializeField] private float duracionFlash = 0.25f; // Segundos que tarda en desaparecer
     [SerializeField, Tooltip("Segundos que hay que esperar entre una foto y la siguiente")] private float recarga = 1f;
-    [SerializeField] private int tamanoFoto = 512;        // La imagen es cuadrada de 512x512
+    [Header("Foto")]
+    [SerializeField, Tooltip("Ancho de la foto en píxeles")] private int anchoFoto = 676;
+    [SerializeField, Tooltip("Alto de la foto en píxeles")] private int altoFoto = 638;
+    [SerializeField, Tooltip("Alto en píxeles de la ventana transparente del visor")] private float altoVentanaVisor = 985f;
     [SerializeField, Tooltip("Donde se guardan las fotos. Sin álbum, la foto se hace pero no se guarda")] private Album album;
 
     private bool apuntando;
@@ -62,18 +65,37 @@ public class CamaraPolaroid : MonoBehaviour
 
     private void HacerFoto()
     {
-        // La polaroid se dibuja una vez en una textura nueva. Como estamos apuntando, sale también la capa oculta.
-        RenderTexture foto = new RenderTexture(tamanoFoto, tamanoFoto, 24);
-        camara.targetTexture = foto;
-        camara.Render();
-        camara.targetTexture = null;
-        camara.ResetAspect(); // Vuelve a la proporción de la pantalla después de la foto cuadrada
+        RenderTexture foto = Fotografiar();
 
         if (album != null) album.MostrarFoto(foto);
         else Destroy(foto);
 
         if (flash != null) flashRestante = duracionFlash;
         recargaRestante = recarga;
+    }
+
+    // La cámara se dibuja una vez en una textura nueva
+    private RenderTexture Fotografiar()
+    {
+        RenderTexture foto = new RenderTexture(anchoFoto, altoFoto, 24);
+        float campoNormal = camara.fieldOfView;
+
+        camara.fieldOfView = CampoDeLaVentana(campoNormal);
+        camara.targetTexture = foto;
+        camara.Render();
+
+        camara.targetTexture = null;
+        camara.fieldOfView = campoNormal;
+        camara.ResetAspect(); // Vuelve a la proporción de la pantalla
+        return foto;
+    }
+
+    // El campo de visión vertical que abarca la ventana del visor
+    private float CampoDeLaVentana(float campo)
+    {
+        float fraccion = altoVentanaVisor / 1080f;
+        float mitad = campo * 0.5f * Mathf.Deg2Rad;
+        return 2f * Mathf.Atan(Mathf.Tan(mitad) * fraccion) * Mathf.Rad2Deg;
     }
 
     // Baja la opacidad del flash hasta que desaparece
