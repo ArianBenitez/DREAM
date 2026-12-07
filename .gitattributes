@@ -43,3 +43,6 @@
 # Otros
 *.pdf filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+
+# Los terrenos de Unity son binarios aunque el proyecto esté en modo texto
+Assets/New[[:space:]]Terrain.asset filter=lfs diff=lfs merge=lfs -text
