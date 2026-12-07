@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4343440185080667874}
   - component: {fileID: 1847528390082857314}
   m_Layer: 5
-  m_Name: Filtro
+  m_Name: Imagen_FiltroGrano
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 6660453537891384053}
   - component: {fileID: 8571898465261398269}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoVisor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

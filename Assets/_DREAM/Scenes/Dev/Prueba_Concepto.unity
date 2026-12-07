@@ -541,7 +541,7 @@ GameObject:
   - component: {fileID: 99006486}
   - component: {fileID: 99006489}
   m_Layer: 5
-  m_Name: Hueco_4
+  m_Name: Boton_Hueco_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -720,7 +720,7 @@ GameObject:
   - component: {fileID: 105724373}
   - component: {fileID: 105724372}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -797,7 +797,7 @@ GameObject:
   - component: {fileID: 113205170}
   - component: {fileID: 113205173}
   m_Layer: 5
-  m_Name: Hueco_3
+  m_Name: Boton_Hueco_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1668,7 +1668,7 @@ GameObject:
   - component: {fileID: 255955652}
   - component: {fileID: 255955651}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1781,7 +1781,7 @@ GameObject:
   - component: {fileID: 261718726}
   - component: {fileID: 261718725}
   m_Layer: 5
-  m_Name: Boton_Papelera
+  m_Name: Boton_TirarFoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1913,7 +1913,7 @@ GameObject:
   - component: {fileID: 303886868}
   - component: {fileID: 303886867}
   m_Layer: 5
-  m_Name: Boton_Cerrar
+  m_Name: Boton_CerrarFotoAmpliada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2749,7 +2749,7 @@ GameObject:
   - component: {fileID: 378458296}
   - component: {fileID: 378458295}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Ampliada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3142,7 +3142,7 @@ GameObject:
   - component: {fileID: 507153021}
   - component: {fileID: 507153020}
   m_Layer: 5
-  m_Name: Brillo
+  m_Name: Imagen_BrilloHover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3707,7 +3707,7 @@ GameObject:
   - component: {fileID: 539652084}
   - component: {fileID: 539652083}
   m_Layer: 5
-  m_Name: Aviso
+  m_Name: Texto_AlbumLleno
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4367,7 +4367,7 @@ GameObject:
   - component: {fileID: 608848537}
   - component: {fileID: 608848536}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Previa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4553,7 +4553,7 @@ GameObject:
   - component: {fileID: 761092911}
   - component: {fileID: 761092910}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Guardada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5379,7 +5379,7 @@ GameObject:
   - component: {fileID: 903114087}
   - component: {fileID: 903114090}
   m_Layer: 5
-  m_Name: Hueco_1
+  m_Name: Boton_Hueco_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5558,7 +5558,7 @@ GameObject:
   - component: {fileID: 908687228}
   - component: {fileID: 908687227}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Guardada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5910,7 +5910,7 @@ GameObject:
   - component: {fileID: 969753034}
   - component: {fileID: 969753033}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6164,7 +6164,7 @@ GameObject:
   - component: {fileID: 1034204660}
   - component: {fileID: 1034204659}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6239,7 +6239,7 @@ GameObject:
   - component: {fileID: 1038694985}
   - component: {fileID: 1038694984}
   m_Layer: 5
-  m_Name: VistaPrevia
+  m_Name: Panel_VistaPrevia
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6318,7 +6318,7 @@ GameObject:
   - component: {fileID: 1042644429}
   - component: {fileID: 1042644428}
   m_Layer: 5
-  m_Name: Album_Panel
+  m_Name: Panel_Album
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7269,7 +7269,7 @@ GameObject:
   - component: {fileID: 1135155216}
   - component: {fileID: 1135155215}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Guardada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7381,7 +7381,7 @@ GameObject:
   - component: {fileID: 1137983353}
   - component: {fileID: 1137983352}
   m_Layer: 5
-  m_Name: Boton_Salir
+  m_Name: Boton_SalirAlbum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7512,7 +7512,7 @@ GameObject:
   - component: {fileID: 1141027216}
   - component: {fileID: 1141027215}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7587,7 +7587,7 @@ GameObject:
   - component: {fileID: 1146611197}
   - component: {fileID: 1146611196}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Guardada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8264,7 +8264,7 @@ GameObject:
   - component: {fileID: 1276931146}
   - component: {fileID: 1276931145}
   m_Layer: 5
-  m_Name: Brillo
+  m_Name: Imagen_BrilloHover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8340,7 +8340,7 @@ GameObject:
   - component: {fileID: 1285946915}
   - component: {fileID: 1285946914}
   m_Layer: 5
-  m_Name: Descartar
+  m_Name: Boton_DescartarFoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8651,7 +8651,7 @@ GameObject:
   - component: {fileID: 1302999814}
   - component: {fileID: 1302999813}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8726,7 +8726,7 @@ GameObject:
   - component: {fileID: 1303043514}
   - component: {fileID: 1303043513}
   m_Layer: 5
-  m_Name: Brillo
+  m_Name: Imagen_BrilloHover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8913,7 +8913,7 @@ GameObject:
   - component: {fileID: 1345481967}
   - component: {fileID: 1345481966}
   m_Layer: 5
-  m_Name: Marco
+  m_Name: Imagen_MarcoPolaroid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9413,7 +9413,7 @@ GameObject:
   - component: {fileID: 1373881322}
   - component: {fileID: 1373881325}
   m_Layer: 5
-  m_Name: Hueco_2
+  m_Name: Boton_Hueco_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9590,7 +9590,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1393198006}
   m_Layer: 5
-  m_Name: Huecos
+  m_Name: Panel_Huecos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10748,7 +10748,7 @@ GameObject:
   - component: {fileID: 1553046742}
   - component: {fileID: 1553046741}
   m_Layer: 5
-  m_Name: Brillo
+  m_Name: Imagen_BrilloHover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10935,7 +10935,7 @@ GameObject:
   - component: {fileID: 1591647046}
   - component: {fileID: 1591647045}
   m_Layer: 5
-  m_Name: Guardar
+  m_Name: Boton_GuardarFoto
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11067,7 +11067,7 @@ GameObject:
   - component: {fileID: 1668752402}
   - component: {fileID: 1668752401}
   m_Layer: 5
-  m_Name: VistaGrande
+  m_Name: Panel_FotoAmpliada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11751,7 +11751,7 @@ GameObject:
   - component: {fileID: 1855925049}
   - component: {fileID: 1855925052}
   m_Layer: 5
-  m_Name: Hueco_0
+  m_Name: Boton_Hueco_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13067,7 +13067,7 @@ GameObject:
   - component: {fileID: 2061966677}
   - component: {fileID: 2061966676}
   m_Layer: 5
-  m_Name: Foto
+  m_Name: Foto_Guardada
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13938,7 +13938,7 @@ GameObject:
   - component: {fileID: 2125657034}
   - component: {fileID: 2125657033}
   m_Layer: 5
-  m_Name: Brillo
+  m_Name: Imagen_BrilloHover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
