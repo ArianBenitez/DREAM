@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using Unity.VisualScripting;
 
 // Va en el HUD. Guarda las fotos de la polaroid en sus huecos. Con TAB se abre y se cierra
 public class Album : MonoBehaviour
@@ -12,11 +13,16 @@ public class Album : MonoBehaviour
     [SerializeField, Tooltip("El panel de la vista previa para decidir si se descarta o se guarda")] private GameObject vistaPrevia;
     [SerializeField, Tooltip("La imagen de la vista previa")] private RawImage fotoPrevia;
 
+    [Header("Vista en grande")]
+    [SerializeField, Tooltip("El panel que enseña una foto del álbum en grande, con la papelera y la X")] private GameObject vistaGrande;
+    [SerializeField, Tooltip("La imagen de la foto en grande")] private RawImage fotoGrande;
+
     [Header("Jugador")]
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerMovement jugador;
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerInteraction interaccion;
 
     private Texture pendiente; // La foto nueva que espera un hueco con el álbum lleno
+    private int viendo = -1; // El hueco cuya foto se ve en grande (-1 = ninguno)
 
     private bool Abierto => panel.activeSelf;
 
@@ -26,6 +32,7 @@ public class Album : MonoBehaviour
         aviso.SetActive(false);
         foreach (RawImage hueco in huecos) hueco.enabled = false; // Los huecos vacíos no enseñan nada
         vistaPrevia.SetActive(false);
+        vistaGrande.SetActive(false);
     }
 
     // En LateUpdate, como en PlayerInteraction, el ESC que cierra el álbum
@@ -40,7 +47,8 @@ public class Album : MonoBehaviour
         }
         else if (Abierto && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            Cerrar();
+            if (vistaGrande.activeSelf) CerrarVista();
+            else Cerrar();
         }
     }
 
@@ -61,8 +69,7 @@ public class Album : MonoBehaviour
         RawImage libre = BuscarHuecoLibre();
         if (libre != null)
         {
-            Colocar(libre, pendiente);
-            pendiente = null; // Ya está en el álbum y deja de estar pendiente
+            ColocarPendiente(libre);
             panel.SetActive(true);
         }
         else
@@ -80,14 +87,29 @@ public class Album : MonoBehaviour
     }
 
     // La llama el botón de cada hueco, con un número empezando por 0
-    public void Elegir(int numero)
+    public void Ver(int numero)
     {
-        if (pendiente == null) return; // Sin una foto nueva esperando, pulsar un hueco no hace nada
+        if (huecos[numero].texture == null) return; // Un hueco vacío no tiene nada que mostrar
 
-        Destroy(huecos[numero].texture); // La foto vieja ya no se usa, se borra de la memoria
-        Colocar(huecos[numero], pendiente);
-        pendiente = null;
-        Cerrar();
+        viendo = numero;
+        fotoGrande.texture = huecos[numero].texture;
+        vistaGrande.SetActive(true);
+    }
+
+    // Botón X de la vista en grande
+    public void CerrarVista()
+    {
+        vistaGrande.SetActive(false);
+        viendo = -1;
+    }
+
+    // Botón papelera de la vista en grande. Con el álbum lleno, la foto nueva ocupa el hueco que queda libre
+    public void TirarFoto()
+    {
+        RawImage hueco = huecos[viendo];
+        Vaciar(hueco);
+        if (pendiente != null) ColocarPendiente(hueco);
+        CerrarVista();
     }
 
     private RawImage BuscarHuecoLibre()
@@ -112,14 +134,31 @@ public class Album : MonoBehaviour
         hueco.enabled = true;
     }
 
+    // Mete en el hueco la foto que estabamos esperando y quita el aviso de álbum lleno
+    private void ColocarPendiente(RawImage hueco)
+    {
+        Colocar(hueco, pendiente);
+        pendiente = null;
+        aviso.SetActive(false);
+    }
+
+    // Borrar la foto de la memoria y deja el hueco vacío
+    private void Vaciar(RawImage hueco)
+    {
+        Destroy(hueco.texture);
+        hueco.texture = null;
+        hueco.enabled = false;
+    }
+
     private void Abrir()
     {
         panel.SetActive(true);
         PararJuego();
     }
 
-    private void Cerrar()
+    public void Cerrar()
     {
+        CerrarVista();
         DescartarPendiente(); // Si se cierra sin elegir, la foto nueva se descarta
         aviso.SetActive(false);
         panel.SetActive(false);
