@@ -615,7 +615,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Ver
+        m_MethodName: AmpliarFoto
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -871,7 +871,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Ver
+        m_MethodName: AmpliarFoto
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1984,7 +1984,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: CerrarVista
+        m_MethodName: CerrarFotoAmpliada
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5453,7 +5453,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Ver
+        m_MethodName: AmpliarFoto
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7452,7 +7452,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Cerrar
+        m_MethodName: CerrarAlbum
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9487,7 +9487,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Ver
+        m_MethodName: AmpliarFoto
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10547,21 +10547,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c68df4c5cf11a284096066a35d446818, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Album
-  panel: {fileID: 1042644426}
-  huecos:
+  panelAlbum: {fileID: 1042644426}
+  fotosGuardadas:
   - {fileID: 1135155215}
   - {fileID: 2061966676}
   - {fileID: 761092910}
   - {fileID: 908687227}
   - {fileID: 1146611196}
-  aviso: {fileID: 539652081}
-  vistaPrevia: {fileID: 1038694982}
+  avisoAlbumLleno: {fileID: 539652081}
+  panelVistaPrevia: {fileID: 1038694982}
   fotoPrevia: {fileID: 608848536}
-  vistaGrande: {fileID: 1668752399}
-  fotoGrande: {fileID: 378458295}
+  panelFotoAmpliada: {fileID: 1668752399}
+  fotoAmpliada: {fileID: 378458295}
   panelPreguntaTirar: {fileID: 454179967}
-  jugador: {fileID: 713928429}
-  interaccion: {fileID: 961739755}
+  movimientoJugador: {fileID: 713928429}
+  interaccionJugador: {fileID: 961739755}
 --- !u!1 &1541816765
 GameObject:
   m_ObjectHideFlags: 0
@@ -11825,7 +11825,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1538510438}
         m_TargetAssemblyTypeName: Album, Assembly-CSharp
-        m_MethodName: Ver
+        m_MethodName: AmpliarFoto
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

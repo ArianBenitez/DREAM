@@ -67,7 +67,7 @@ public class CamaraPolaroid : MonoBehaviour
     {
         RenderTexture foto = Fotografiar();
 
-        if (album != null) album.MostrarFoto(foto);
+        if (album != null) album.MostrarVistaPrevia(foto);
         else Destroy(foto);
 
         if (flash != null) flashRestante = duracionFlash;
