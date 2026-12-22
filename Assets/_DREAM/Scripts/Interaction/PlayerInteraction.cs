@@ -27,7 +27,7 @@ public class PlayerInteraction : MonoBehaviour
             currentInteractable = null;
             UpdatePrompt();
 
-            if (Keyboard.current != null && (Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame))
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 CloseCard();
             }
@@ -81,6 +81,9 @@ public class PlayerInteraction : MonoBehaviour
         {
             playerMovement.enabled = true;
         }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     // Lanza un rayo desde la cámara hacia delante y devuelve el primer objeto con el componente Interactable con el que choca
