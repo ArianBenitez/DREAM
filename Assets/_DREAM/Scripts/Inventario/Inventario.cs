@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 // Va en el HUD. Guarda las herramientas que puede llevar el jugador y pinta la rueda del inventario como la rueda de un teléfono
 // antiguo.
-// Con Q la rueda gira para pasar a la siguiente.
+// Con Q o la rueda del ratón, el inventario gira para pasar a la siguiente.
 public class Inventario : MonoBehaviour
 {
     private PlayerMovement jugador;      // Si está apagado hay una interfaz abierta y la Q no funciona
@@ -25,6 +25,7 @@ public class Inventario : MonoBehaviour
     [SerializeField] private float duracionGiro = 0.35f;  // Segundos que tarda cada giro 
     [FormerlySerializedAs("crv")]
     [SerializeField] private AnimationCurve curvaGiro;    // Cuánto ha avanzado el giro (0 a 1) según el tiempo (0 a 1)
+    [SerializeField, Tooltip("Segundos mínimos entre dos cambios con la rueda del ratón")] private float esperaScroll = 0.3f;
 
     private readonly List<Sprite> herramientas = new List<Sprite>(); // Los iconos de las herramientas que llevamos
     private readonly List<RectTransform> copias = new List<RectTransform>(); // Las casillas de la rueda
@@ -33,6 +34,7 @@ public class Inventario : MonoBehaviour
     private float giroObjetivo; // Lo girada que tiene que acabar
     private float giroInicio; // Desde dónde arranca el giro actual
     private float tiempoGiro = 1f; // Lo que lleva del giro, de 0 a 1. Con 1 el inventario está quieto.
+    private float siguienteScroll; // Momento a partir del cual el scroll vuelve a funcionar
 
     private void Start()
     {
@@ -58,15 +60,20 @@ public class Inventario : MonoBehaviour
         // Con 0 herramientas el % daría error y con 1 no hay a cuál cambiar
         if (herramientas.Count < 2) return;
 
-        if ((jugador == null || jugador.enabled) && Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            // Pasa a la siguiente. El % hace que después de la última vuelva a la 0
-            activa = (activa + 1) % herramientas.Count;
-            giroInicio = giro; // Sale desde donde esté, aunque el giro anterior no haya acabado
-            giroObjetivo += 360f / herramientas.Count; // Siempre suma, así la rueda gira siempre hacia el mismo lado
-            tiempoGiro = 0f;
-            icono.sprite = herramientas[activa];
+        // Con una interfaz abierta no se cambia de herramienta
+        if (jugador != null && !jugador.enabled) return;
 
+        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) Cambiar(1);
+
+        // Rueda hacia arriba da un número positivo y hacia abajo uno negativo
+        if (Mouse.current != null && Time.time >= siguienteScroll)
+        {
+            float scroll = Mouse.current.scroll.ReadValue().y;
+            if (scroll != 0f)
+            {
+                Cambiar(scroll < 0f ? 1 : -1); // Hacia abajo, la siguiente. Hacia arriba, la anterior
+                siguienteScroll = Time.time + esperaScroll;
+            }
         }
     }
 
@@ -146,5 +153,16 @@ public class Inventario : MonoBehaviour
     {
         bool interfazAbierta = jugador != null && !jugador.enabled;
         rueda.SetActive(herramientas.Count > 0 && !interfazAbierta);
+    }
+
+    // Pasa a la herramienta siguiente o a la anterior
+    private void Cambiar(int paso)
+    {
+        int n = herramientas.Count;
+        activa = (activa + paso + n) % n; // El + n evita un número negativo al volver atrás desde la posición 0
+        giroInicio = giro; // Sale desde donde esté, aunque el giro anterior no haya acabado
+        giroObjetivo += 360f / n * paso; // Hacia delante suma y hacia atrás resta, así gira hacia el lado que toca
+        tiempoGiro = 0f;
+        icono.sprite = herramientas[activa];
     }
 }
