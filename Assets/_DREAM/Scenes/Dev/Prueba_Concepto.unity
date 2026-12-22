@@ -6692,6 +6692,7 @@ MonoBehaviour:
   flash: {fileID: 790271559}
   duracionFlash: 0.25
   recarga: 1
+  bajarAlMoverse: 1
   anchoFoto: 676
   altoFoto: 638
   altoVentanaVisor: 985

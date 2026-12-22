@@ -18,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private float pitch; //rotacion vertical acumulada de la camara
     
     public bool PuedeAndar { get; set; } = true; // La polaroid lo apaga mientras se apunta para poder mirar pero no andar
+    public bool SeEstaMoviendo => ReadMoveInput() != Vector2.zero; // Lo lee la polaroid para bajar la cámara al andar
 
     private void Awake()
     {

@@ -17,6 +17,7 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private Image flash;                 // Imagen blanca a pantalla completa del HUD
     [SerializeField] private float duracionFlash = 0.25f; // Segundos que tarda en desaparecer
     [SerializeField, Tooltip("Segundos que hay que esperar entre una foto y la siguiente")] private float recarga = 1f;
+    [SerializeField, Tooltip("Marcado: Al andar se baja la cámara. Sin marcar: Apuntando no se puede andar")] private bool bajarAlMoverse = false;
     [Header("Foto")]
     [SerializeField, Tooltip("Ancho de la foto en píxeles")] private int anchoFoto = 676;
     [SerializeField, Tooltip("Alto de la foto en píxeles")] private int altoFoto = 638;
@@ -40,7 +41,8 @@ public class CamaraPolaroid : MonoBehaviour
         bool clicDerecho = Mouse.current != null && Mouse.current.rightButton.isPressed;
         bool tieneCamara = inventario == null || inventario.Activa == icono; // Sin inventario funciona como en Mecanica_Polaroid
         bool puede = jugador.enabled && Cursor.lockState == CursorLockMode.Locked && tieneCamara;
-        bool quiereApuntar = clicDerecho && puede;
+        bool andando = bajarAlMoverse && jugador.SeEstaMoviendo;
+        bool quiereApuntar = clicDerecho && puede && !andando;
 
         // Apuntando, el clic izquierdo hace la foto si la cámara ya ha recargado
         if (apuntando && recargaRestante <= 0f && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) HacerFoto();
