@@ -73,7 +73,8 @@ public class Album : MonoBehaviour
         if (huecoLibre != null)
         {
             ColocarFotoPendiente(huecoLibre);
-            panelAlbum.SetActive(true);
+            ReanudarJuego();
+            Mensajes.Decir("Foto guardada en el álbum");
         }
         else
         {
