@@ -8411,7 +8411,7 @@ RectTransform:
   m_GameObject: {fileID: 1135281917}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1196231704}
@@ -8422,7 +8422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -150, y: 150}
+  m_AnchoredPosition: {x: -70, y: 60}
   m_SizeDelta: {x: 240, y: 240}
   m_Pivot: {x: 1, y: 0}
 --- !u!1 &1137983350
@@ -12132,8 +12132,8 @@ MonoBehaviour:
   casillas: {fileID: 1589333007}
   casillaBase: {fileID: 942714343}
   icono: {fileID: 2069270924}
-  radio: 0.385
-  anchoCasilla: 0.179
+  radio: 0.36
+  anchoCasilla: 0.24
   anguloTope: 140
   maximo: 6
   duracionGiro: 1
@@ -15469,7 +15469,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 75, y: 75}
+  m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2069270924
 MonoBehaviour:

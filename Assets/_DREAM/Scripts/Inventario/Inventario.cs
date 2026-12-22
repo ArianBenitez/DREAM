@@ -44,6 +44,7 @@ public class Inventario : MonoBehaviour
 
     private void Update()
     {
+        MostrarInventario();
         // Mientras el giro no ha terminado, avanza el tiempo
         if (tiempoGiro < 1f)
         {
@@ -102,7 +103,7 @@ public class Inventario : MonoBehaviour
 
         // 2. Si no llevamos nada, esconder el inventario y salir
         int n = herramientas.Count;
-        rueda.SetActive(n > 0); 
+        MostrarInventario();
         if (n == 0) return;
 
         // 3. Hacer una casilla por objeto, del tamaño que toca según la rueda
@@ -138,5 +139,12 @@ public class Inventario : MonoBehaviour
             // Con el ángulo medido desde arriba, el seno da lo que va a la derecha y el coseno lo que sube
             copias[i].anchoredPosition = new Vector2(Mathf.Sin(angulo) * r, Mathf.Cos(angulo) * r);
         }
+    }
+
+    // Con una interfaz abierta (el jugador bloqueado) el inventario se esconde
+    private void MostrarInventario()
+    {
+        bool interfazAbierta = jugador != null && !jugador.enabled;
+        rueda.SetActive(herramientas.Count > 0 && !interfazAbierta);
     }
 }
