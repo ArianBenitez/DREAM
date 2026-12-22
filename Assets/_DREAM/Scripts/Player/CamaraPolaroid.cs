@@ -10,6 +10,7 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private Camera camara;
     [SerializeField] private LayerMask capaOculta;        // Lo que solo se ve por el visor
     [SerializeField] private GameObject visor;            // El marco del HUD
+    [SerializeField, Tooltip("El punto del centro de la pantalla. Se esconde mientras se apunta.")] private GameObject crosshair;
     [SerializeField] private PlayerMovement jugador;      // Si está desactivado no funciona la polaroid
     [SerializeField] private Inventario inventario;       // Si está solo se apunta con la cámara activa 
     [SerializeField] private Sprite icono;                // El icono de la cámara en el inventario
@@ -51,6 +52,9 @@ public class CamaraPolaroid : MonoBehaviour
         apuntando = quiereApuntar;
 
         visor.SetActive(apuntando);
+
+        if (crosshair != null) crosshair.SetActive(!apuntando);
+
         jugador.PuedeAndar = !apuntando;
 
         if (apuntando)
