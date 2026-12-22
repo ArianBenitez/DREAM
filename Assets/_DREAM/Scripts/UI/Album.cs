@@ -9,6 +9,7 @@ public class Album : MonoBehaviour
     [SerializeField, Tooltip("El panel del álbum. Empieza apagado")] private GameObject panelAlbum;
     [SerializeField, Tooltip("Las imágenes donde se ve cada foto, en orden")] private RawImage[] fotosGuardadas;
     [SerializeField, Tooltip("El texto que indica que el álbum está lleno")] private GameObject avisoAlbumLleno;
+    [SerializeField, Tooltip("Se esconde mientras hay una foto ampliada, para que no se vea debajo de la suya")] private GameObject leyendaAlbum;
 
     [Header("Vista previa")]
     [SerializeField, Tooltip("El panel que sale al hacer una foto para guardarla o descartarla")] private GameObject panelVistaPrevia;
@@ -98,6 +99,7 @@ public class Album : MonoBehaviour
         huecoAmpliado = numero;
         fotoAmpliada.texture = fotosGuardadas[numero].texture;
         panelFotoAmpliada.SetActive(true);
+        leyendaAlbum.SetActive(false);
     }
 
     // Botón X de la vista en grande
@@ -106,6 +108,7 @@ public class Album : MonoBehaviour
         panelPreguntaTirar.SetActive(false);
         panelFotoAmpliada.SetActive(false);
         huecoAmpliado = -1;
+        leyendaAlbum.SetActive(true);
     }
     
     // Botón papelera de la foto ampliada. Confirmación antes de descartar la foto.
