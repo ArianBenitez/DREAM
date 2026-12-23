@@ -91,8 +91,8 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactionDistance, capasRayo, QueryTriggerInteraction.Ignore))
         {
-            // Solo nos interesan los objetos interactuables
-            if (hit.collider.TryGetComponent(out Interactable interactable))
+            // Solo nos interesan los objetos interactuables que siguen activos
+            if (hit.collider.TryGetComponent(out Interactable interactable) && interactable.enabled)
             {
                 return interactable;
             }
