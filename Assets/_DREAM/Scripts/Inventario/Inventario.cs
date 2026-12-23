@@ -27,6 +27,13 @@ public class Inventario : MonoBehaviour
     [SerializeField] private AnimationCurve curvaGiro;    // Cuánto ha avanzado el giro (0 a 1) según el tiempo (0 a 1)
     [SerializeField, Tooltip("Segundos mínimos entre dos cambios con la rueda del ratón")] private float esperaScroll = 0.3f;
 
+    [Space(5), Header("Animación al recoger"), Space(3)]
+    [SerializeField, Tooltip("Icono que viaja del centro de la pantalla a su casilla al coger algo. Empieza apagado")] private Image iconoVolando;
+    [SerializeField, Tooltip("Desde dónde sale el icono al coger algo")] private RectTransform crosshair;
+    [SerializeField, Tooltip("Segundos que tarda el icono en llegar a su casilla")] private float duracionVuelo = 0.4f;
+    [SerializeField, Tooltip("Cómo avanza el icono hacia su casilla (0 a 1) según el tiempo (0 a 1). Si pasa de 1, se pasa de la casilla y vuelve")] private AnimationCurve curvaVuelo = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    [SerializeField, Tooltip("Tamaño del icono al salir. Al llegar tiene el de la casilla")] private float tamanoSalida = 120f;
+
     private readonly List<Sprite> herramientas = new List<Sprite>(); // Los iconos de las herramientas que llevamos
     private readonly List<RectTransform> copias = new List<RectTransform>(); // Las casillas de la rueda
     private int activa; // Posición en la lista de la herramienta activa
@@ -35,6 +42,11 @@ public class Inventario : MonoBehaviour
     private float giroInicio; // Desde dónde arranca el giro actual
     private float tiempoGiro = 1f; // Lo que lleva del giro, de 0 a 1. Con 1 el inventario está quieto.
     private float siguienteScroll; // Momento a partir del cual el scroll vuelve a funcionar
+    private Image destinoVuelo; // El icono de la casilla a la que va. Null si no hay nada volando
+    private float tiempoVuelo = 1f; // Lo que lleva de vuelo, de 0 a 1
+    private bool InterfazAbierta => jugador != null && !jugador.enabled;
+    private bool Volando => destinoVuelo != null;
+    private bool PulsadaQ => Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame;
 
     private void Start()
     {
@@ -47,34 +59,9 @@ public class Inventario : MonoBehaviour
     private void Update()
     {
         MostrarInventario();
-        // Mientras el giro no ha terminado, avanza el tiempo
-        if (tiempoGiro < 1f)
-        {
-            tiempoGiro = Mathf.Min(tiempoGiro + Time.deltaTime / duracionGiro, 1f);
-            // Si la curva está vacía, el giro avanza igual todo el rato
-            float avance = curvaGiro.length > 0 ? curvaGiro.Evaluate(tiempoGiro) : tiempoGiro;
-            giro = Mathf.LerpUnclamped(giroInicio, giroObjetivo, avance); // Permite pasarse un poco de 1, para crear ese rebote ligero
-            Colocar();
-        }
-        
-        // Con 0 herramientas el % daría error y con 1 no hay a cuál cambiar
-        if (herramientas.Count < 2) return;
-
-        // Con una interfaz abierta no se cambia de herramienta
-        if (jugador != null && !jugador.enabled) return;
-
-        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) Cambiar(1);
-
-        // Rueda hacia arriba da un número positivo y hacia abajo uno negativo
-        if (Mouse.current != null && Time.time >= siguienteScroll)
-        {
-            float scroll = Mouse.current.scroll.ReadValue().y;
-            if (scroll != 0f)
-            {
-                Cambiar(scroll < 0f ? 1 : -1); // Hacia abajo, la siguiente. Hacia arriba, la anterior
-                siguienteScroll = Time.time + esperaScroll;
-            }
-        }
+        AvanzarVuelo();
+        AvanzarGiro();
+        LeerCambioHerramienta();
     }
 
     public Sprite Activa => herramientas.Count > 0 ? herramientas[activa] : null; // El icono de la herramienta activa, 
@@ -87,6 +74,7 @@ public class Inventario : MonoBehaviour
         herramientas.Add(sprite);
         activa = herramientas.Count - 1; // La recién cogida pasa a ser la activa
         Pintar();
+        EmpezarVuelo();
         return true;
     }
 
@@ -104,6 +92,7 @@ public class Inventario : MonoBehaviour
     // Se llama al empezar, al coger algo
     private void Pintar()
     {
+        TerminarVuelo(); // Si había un icono volando lo deja en su sitio, antes de borrar su casilla
         // 1. Borrar las casillas de antes (es más fácil rehacerlas que ir cambiándolas sueltas)
         foreach (RectTransform c in copias) Destroy(c.gameObject);
         copias.Clear();
@@ -148,11 +137,21 @@ public class Inventario : MonoBehaviour
         }
     }
 
+    // Mientras el giro no ha terminado, mueve la rueda un frame hacia su posición final
+    private void AvanzarGiro()
+    {
+        if (tiempoGiro >= 1f) return;
+
+        tiempoGiro = Mathf.Min(tiempoGiro + Time.deltaTime / duracionGiro, 1f);
+        float avance = LeerCurva(curvaGiro, tiempoGiro);
+        giro = Mathf.LerpUnclamped(giroInicio, giroObjetivo, avance); // Unclamped deja pasarse un poco de 1, para el rebote
+        Colocar();
+    }
+
     // Con una interfaz abierta (el jugador bloqueado) el inventario se esconde
     private void MostrarInventario()
     {
-        bool interfazAbierta = jugador != null && !jugador.enabled;
-        rueda.SetActive(herramientas.Count > 0 && !interfazAbierta);
+        rueda.SetActive(herramientas.Count > 0 && !InterfazAbierta);
     }
 
     // Pasa a la herramienta siguiente o a la anterior
@@ -164,5 +163,89 @@ public class Inventario : MonoBehaviour
         giroObjetivo += 360f / n * paso; // Hacia delante suma y hacia atrás resta, así gira hacia el lado que toca
         tiempoGiro = 0f;
         icono.sprite = herramientas[activa];
+    }
+
+    // La Q o la rueda del ratón cambian de herramienta, salvo con una interfaz abierta o sin nada a lo que cambiar
+    private void LeerCambioHerramienta()
+    {
+        if (herramientas.Count < 2 || InterfazAbierta) return;
+
+        if (PulsadaQ) Cambiar(1);
+
+        int paso = LeerScroll();
+        if (paso != 0) Cambiar(paso); 
+    }
+
+    // Devuelve 1 con la rueda hacia abajo (la siguiente), -1 hacia arriba (la anterior) y 0 si no se mueve o aún no ha pasado el cooldown. 
+    // Al moverse, empieza el cooldown
+    private int LeerScroll()
+    {
+        if (Mouse.current == null || Time.time < siguienteScroll) return 0;
+
+        float scroll = Mouse.current.scroll.ReadValue().y;
+        if (scroll == 0f) return 0;
+
+        siguienteScroll = Time.time + esperaScroll;
+        return scroll < 0f ? 1 : -1;
+    }
+
+    // Al coger algo, su icono sale del punto de mira y viaja hasta su casilla
+    private void EmpezarVuelo()
+    {
+        if (iconoVolando == null || crosshair == null) return;
+        destinoVuelo = IconoDeCasilla(copias[activa]);
+        MostrarIconoNuevo(false);
+        iconoVolando.sprite = herramientas[activa];
+        iconoVolando.gameObject.SetActive(true);
+        tiempoVuelo = 0f;
+        ColocarIconoVolando(0f); // Lo pone ya en el punto de mira, para que no se vea un frame en otro sitio
+    }
+
+    // Mueve el icono un frame hacia su casilla y, al llegar, termina la animación
+    private void AvanzarVuelo()
+    {
+        if (!Volando) return;
+
+        tiempoVuelo = Mathf.Min(tiempoVuelo + Time.deltaTime / duracionVuelo, 1f);
+        ColocarIconoVolando(LeerCurva(curvaVuelo, tiempoVuelo));
+        if (tiempoVuelo >= 1f) TerminarVuelo();
+    }
+
+    // Deja el icono en su casilla. Apaga el que vuela y enseña los de la rueda
+    private void TerminarVuelo()
+    {
+        if (!Volando) return;
+
+        MostrarIconoNuevo(true);
+        iconoVolando.gameObject.SetActive(false);
+        destinoVuelo = null;
+    }
+
+    // Pone el icono entre el punto de mira (0) y su casilla (1), con el tamaño que toca en ese punto
+    private void ColocarIconoVolando(float avance)
+    {
+        RectTransform destino = destinoVuelo.rectTransform;
+        iconoVolando.rectTransform.position = Vector3.LerpUnclamped(crosshair.position, destino.position, avance);
+        float tamano = Mathf.LerpUnclamped(tamanoSalida, destino.rect.width, avance);
+        iconoVolando.rectTransform.sizeDelta = new Vector2(tamano, tamano);
+    }
+
+    // Mientras vuela, la casilla nueva y el icono del centro se esconden. Al llegar se enseñan
+    private void MostrarIconoNuevo(bool visible)
+    {
+        destinoVuelo.enabled = visible;
+        icono.enabled = visible;
+    }
+
+    // El icono va en el primer hijo de cada casilla
+    private Image IconoDeCasilla(RectTransform casilla)
+    {
+        return casilla.GetChild(0).GetComponent<Image>();
+    }
+
+    // Lo que ha avanzado una animación según su curva. Con la curva vacía avanza igual todo el rato
+    private float LeerCurva(AnimationCurve curva, float tiempo)
+    {
+        return curva.length > 0 ? curva.Evaluate(tiempo) : tiempo;
     }
 }
