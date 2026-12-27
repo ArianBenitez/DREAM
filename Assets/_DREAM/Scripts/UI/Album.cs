@@ -24,10 +24,17 @@ public class Album : MonoBehaviour
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerMovement movimientoJugador;
     [SerializeField, Tooltip("Se apaga mientras el álbum está abierto")] private PlayerInteraction interaccionJugador;
 
+    [Header("Desbloqueo")]
+    [SerializeField, Tooltip("Marcado: el álbum no se abre hasta que se llame a Desbloquear, al coger la Polaroid")] private bool bloqueadoAlEmpezar;
+
     private Texture fotoPendiente; // La foto nueva que todavía no está en ningún hueco
     private int huecoAmpliado = -1; // El hueco cuya foto se ve ampliada (-1 = ninguno)
+    
+    private bool bloqueado; // Mientras sea true, TAB no abre el álbum
 
     private bool AlbumAbierto => panelAlbum.activeSelf;
+
+    private bool PuedeAbrirse => movimientoJugador.enabled && !bloqueado; // El álbum no puede abrirse ni con otra interfaz abierta ni antes de tener la cámara
 
     private void Start()
     {
@@ -37,6 +44,7 @@ public class Album : MonoBehaviour
         panelVistaPrevia.SetActive(false);
         panelFotoAmpliada.SetActive(false);
         panelPreguntaTirar.SetActive(false);
+        bloqueado = bloqueadoAlEmpezar;
     }
 
     private void LateUpdate()
@@ -46,7 +54,7 @@ public class Album : MonoBehaviour
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             if (AlbumAbierto) CerrarAlbum();
-            else if (movimientoJugador.enabled) AbrirAlbum(); // Solo si no hay otra interfaz abierta
+            else if (PuedeAbrirse) AbrirAlbum(); // Solo si no hay otra interfaz abierta
         }
         else if (AlbumAbierto && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -63,6 +71,12 @@ public class Album : MonoBehaviour
         fotoPrevia.texture = foto;
         panelVistaPrevia.SetActive(true);
         PararJuego();
+    }
+
+    // La llama la Polaroid al cogerla. Cámara y álbum van juntos
+    public void Desbloquear()
+    {
+        bloqueado = false;
     }
 
     // Botón Guardar de la vista previa
