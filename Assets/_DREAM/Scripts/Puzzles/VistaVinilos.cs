@@ -1,18 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
-// Va en el mueble de los vinilos. Al interactuar, la cámara se acerca al hueco y, al llegar, sale la interfaz de las fundas con el mismo 
-// encuadre. Con Esc la cámara vuelve a los ojos del jugador
+// Va en el mueble de los vinilos. Al interactuar, la cámara se acerca al hueco y, al llegar, las fundas se pueden señalar y sacar con el ratón. 
+// Con ESC se guarda la funda sacada y, si no hay ninguna, la cámara vuelve a los ojos del jugador 
 public class VistaVinilos : MonoBehaviour
 {
     [Header("Cámara")]
     [SerializeField, Tooltip("La cámara del jugador")] private Transform camara;
     [SerializeField, Tooltip("Objeto vacío delante del hueco, dónde acaba la cámara y hacia dónde mira")] private Transform puntoVista;
+    [SerializeField, Tooltip("Objeto vacío delante de la cámara donde se enseña la funda que se saca")] private Transform puntoFunda;
     [SerializeField, Tooltip("Segundos que tarda en acercarse y en volver")] private float duracion = 0.6f;
     [SerializeField, Tooltip("Cómo avanza el viaje (0 a 1) según el tiempo (0 a 1)")] private AnimationCurve curva = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     [Header("Interfaz")]
-    [SerializeField, Tooltip("La interfaz de las fundas. Sale cuando la cámara se ha acercado")] private GameObject panelVinilos;
+    [SerializeField, Tooltip("Solo se activa mientras se miran los vinilos")] private PhysicsRaycaster raycaster;
     [SerializeField, Tooltip("El punto del centro de la pantalla. Se esconde mientras se miran los vinilos")] private GameObject crosshair;
 
     [Header("Jugador")]
@@ -24,9 +26,11 @@ public class VistaVinilos : MonoBehaviour
     private Quaternion rotacionOjos;
     private float tiempo = 1f;       // Lo que lleva el viaje, de 0 a 1. Con 1 la cámara está quieta
     private bool posicionVinilos;    // True al acercarse, false al volver
+    private bool mirando;            // True desde que la cámara llega a los vinilos hasta que se pulsa Esc
+    private FundaVinilo fundaSacada; // La que está fuera del mueble. Null si no hay ninguna
 
     private bool Viajando => tiempo < 1f;
-    private bool Mirando => panelVinilos.activeSelf;
+    public Transform PuntoFunda => puntoFunda;
 
     private void Update()
     {
@@ -34,9 +38,13 @@ public class VistaVinilos : MonoBehaviour
         {
             AvanzarViaje();
         }
-        else if (Mirando && Keyboard.current.escapeKey.wasPressedThisFrame)
+        else if (mirando && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            Volver();
+            if (fundaSacada != null)
+            {
+                GuardarFunda();
+            }
+            else Volver();
         }
     }
 
@@ -52,8 +60,27 @@ public class VistaVinilos : MonoBehaviour
     // Quita las fundas y la cámara vuelve a los ojos
     private void Volver()
     {
-        MostrarInterfaz(false);
+        ActivarFundas(false);
         EmpezarViaje(false);
+    }
+
+    // Lo llama la funda al hacer clic en ella. Solo puede haber una fuera (si había otra, vuelve a su sitio)
+    public void Elegir(FundaVinilo funda)
+    {
+        if (funda == fundaSacada) return; // El segundo clic abrirá el vinilo (paso E)
+        if (fundaSacada != null)
+        {
+            fundaSacada.Sacar(false);
+        }
+        fundaSacada = funda;
+        funda.Sacar(true);
+    }
+
+    // La funda que estaba fuera vuelve a su hueco
+    private void GuardarFunda()
+    {
+        fundaSacada.Sacar(false);
+        fundaSacada = null;    
     }
 
     private void EmpezarViaje(bool acercarse)
@@ -86,15 +113,17 @@ public class VistaVinilos : MonoBehaviour
     {
         if (posicionVinilos)
         {
-            MostrarInterfaz(true);
+            ActivarFundas(true);
         }
         else BloquearJugador(false);
     }
 
-    private void MostrarInterfaz(bool visible)
+    // Al llegar se puede señalar las fundas con el ratón. Al irse, no
+    private void ActivarFundas(bool activas)
     {
-        panelVinilos.SetActive(visible);
-        LiberarRaton(visible);
+        mirando = activas;
+        raycaster.enabled = activas;
+        LiberarRaton(activas);
     }
 
     // Mientras se miran los vinilos el movimiento del jugador está bloqueado
