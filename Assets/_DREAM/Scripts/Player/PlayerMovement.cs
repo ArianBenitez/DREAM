@@ -27,6 +27,13 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false;
     }
 
+    // Al apagarlo (al abrir cualquier panel) el jugador se para en seco. Sin esto, el CharacterController se queda con la última velocidad 
+    // y la cámara sigue balanceándose detrás del panel
+    private void OnDisable()
+    {
+        if (controller.enabled && gameObject.activeInHierarchy) controller.Move(Vector3.zero);
+    }
+
     private void Update()
     {
         Look();

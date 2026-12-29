@@ -13,6 +13,9 @@ public class FundaVinilo : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField, Tooltip("Grados que gira al salir. Con -70 enseña la portada a la cámara")] private float giro = -70f;
     [SerializeField, Tooltip("Segundos que tarda en salir y girar")] private float duracion = 0.5f;
 
+    [Header("Vinilo")]
+    [SerializeField, Tooltip("La imagen del vinilo con sus canciones.")] private Sprite vinilo;
+
     private VistaVinilos vista;
     private Vector3 reposo;             // Dónde está colocada en el mueble
     private Quaternion rotacionReposo;
@@ -24,6 +27,7 @@ public class FundaVinilo : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private float AsomarObjetivo => encima && !sacada ? asomar : 0f;
     private float Salida => Mathf.SmoothStep(0f, 1f, avance * 2f);      // La primera mitad del avance sale recta
     private float Vuelta => Mathf.SmoothStep(0f, 1f, avance * 2f - 1f); // y la segunda viaja al centro girando
+    public Sprite Vinilo => vinilo;
 
     private void Awake()
     {
