@@ -17,6 +17,7 @@ public class VistaVinilos : MonoBehaviour
     [SerializeField, Tooltip("El panel que enseña el vinilo de la funda sacada. Empieza apagado")] private GameObject panelVinilo;
     [SerializeField, Tooltip("La imagen del panel donde se pone el vinilo")] private Image imagenVinilo;
     [SerializeField, Tooltip("La leyenda de Esc para volver. Sale mientras hay una funda fuera")] private GameObject leyenda;
+    [SerializeField, Tooltip("La parte de la leyenda que dice Abrir funda. Se esconde con el vinilo abierto")] private GameObject leyendaAbrir;
 
     private VistaCercana vista;
     private FundaVinilo fundaSacada; // La que está fuera del mueble. Null si no hay ninguna
@@ -94,5 +95,6 @@ public class VistaVinilos : MonoBehaviour
     {
         panelVinilo.SetActive(visible);
         raycaster.enabled = !visible;
+        leyendaAbrir.SetActive(!visible);
     }
 }
