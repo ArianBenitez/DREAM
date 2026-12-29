@@ -11,12 +11,11 @@ public class PanelMaletin : MonoBehaviour
     [SerializeField, Tooltip("La solución de cada casilla, en el mismo orden y en mayúsculas")] private string[] combinacion;
     [SerializeField, Tooltip("El texto donde sale el aviso al fallar")] private TMP_Text mensaje;
 
-    [Header("Jugador")]
-    [SerializeField, Tooltip("Se apaga mientras el panel está abierto")] private PlayerMovement jugador;
-    [SerializeField, Tooltip("Se apaga mientras el panel está abierto")] private PlayerInteraction interaccion;
-
     [Header("Al acertar")]
-    [SerializeField, Tooltip("Lo que pasa cuando el código es correcto")] private UnityEvent alAbrir;
+    [SerializeField, Tooltip("Lo que pasa al acertar el código, en cuanto el maletín vuelve al suelo")] private UnityEvent alAbrir;
+
+    [Header("Al cerrar")]
+    [SerializeField, Tooltip("Lo que pasa al cerrar el panel, se acierte o no. En el maletín, que el maletín vuelve al suelo")] private UnityEvent alCerrar;
 
     private bool resuelto;
 
@@ -42,14 +41,19 @@ public class PanelMaletin : MonoBehaviour
         }
     }
 
-    // Se llama desde el On Interact del maletín
+    // Se llama desde el AlLlegar del maletín
     public void Abrir()
     {
         if (resuelto) return;
         Mostrar(true);
     }
 
-    public void Cerrar() => Mostrar(false);
+    // Cierra el panel y avisa (con Esc o al acertar)
+    public void Cerrar()
+    {
+        Mostrar(false);
+        alCerrar.Invoke();
+    }
 
     // El botón para abrir. Si el código está bien, cierra el panel y avisa
     public void Comprobar()
@@ -61,7 +65,12 @@ public class PanelMaletin : MonoBehaviour
         }
         resuelto = true;
         Cerrar();
-        alAbrir.Invoke();
+    }
+
+    // La llama VistaCercana cuando el maletín ha vuelto al suelo. Si se acertó el código, es ahora cuando se abre
+    public void AbrirSiEstaResuelto()
+    {
+        if (resuelto) alAbrir.Invoke();
     }
 
     // Mira casilla a casilla si lo escrito coincide con la solución
@@ -97,20 +106,11 @@ public class PanelMaletin : MonoBehaviour
         return -1;
     }
 
-    // Enseña u oculta el panel. Mientras está abierto, el jugador no se mueve y el ratón queda libre para escribir
+    // Enseña u oculta el panel.
     private void Mostrar(bool abierto)
     {
         gameObject.SetActive(abierto);
-        jugador.enabled = !abierto;
-        interaccion.enabled = !abierto;
-        LiberarRaton(abierto);
         mensaje.text = "";
-    }
-
-    private void LiberarRaton(bool libre)
-    {
-        Cursor.lockState = libre ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = libre;
     }
 
     // Solo deja escribir letras y números, y siempre en mayúscula. '\0' significa "no escribas nada"

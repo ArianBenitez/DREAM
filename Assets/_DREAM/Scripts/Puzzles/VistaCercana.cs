@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-// Acerca la cámara del jugador a un objeto y, al llegar, suelta el ratón para usarlo. Con Volver() la cámara regresa a los ojos.
-// Va en cada objeto que se mire de cerca: el mueble de los vinilos, el maletín y el maletero
+// Acerca un objeto a la vista y, al llegar, suelta el ratón para usarlo. Con Volver todo regresa a su sitio. 
+// Con objetos grandes (mueble de vinilos, maletero) lo que se mueve es la cámara.
+// Con objetos que se pueden coger (maletín), el propio objeto
 public class VistaCercana : MonoBehaviour
 {
-    [Header("Cámara")]
-    [SerializeField, Tooltip("La cámara del jugador")] private Transform camara;
-    [SerializeField, Tooltip("Objeto vacío delante del objeto, dónde acaba la cámara y hacia dónde mira")] private Transform puntoVista;
+    [Header("Animación")]
+    [SerializeField, Tooltip("Lo que viaja: la cámara si el objeto es grande, o el propio objeto si se puede coger")] private Transform queSeMueve;
+    [SerializeField, Tooltip("Dónde acaba lo que viaja. Para la cámara, un vacío delante del objeto, para un objeto que se coge, un vacío hijo de la cámara")] private Transform destino;
     [SerializeField, Tooltip("Segundos que tarda en acercarse y en volver")] private float duracion = 0.6f;
     [SerializeField, Tooltip("Cómo avanza la animación (0 a 1) según el tiempo (0 a 1)")] private AnimationCurve curva = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     [SerializeField, Tooltip("El punto del centro de la pantalla. Se esconde mientras se mira de cerca")] private GameObject crosshair;
@@ -19,12 +20,13 @@ public class VistaCercana : MonoBehaviour
     [SerializeField, Tooltip("Se apaga para que no devuelva la cámara a los ojos en mitad de la animación")] private CameraBob balanceo;
 
     [Header("Avisos")]
-    [SerializeField, Tooltip("Lo que pasa cuando la cámara llega al punto de vista")] private UnityEvent alLlegar;
-    [SerializeField, Tooltip("Lo que pasa justo cuando la cámara empieza a volver")] private UnityEvent alVolver;
+    [SerializeField, Tooltip("Lo que pasa cuando lo que viaja llega al punto de vista")] private UnityEvent alLlegar;
+    [SerializeField, Tooltip("Lo que pasa justo cuando lo que viaja empieza a volver")] private UnityEvent alVolver;
+    [SerializeField, Tooltip("Lo que pasa cuando lo que viaja ha vuelto a su sitio y el jugador recupera el control")] private UnityEvent alTerminarVuelta;
 
-    private Vector3 posicionOjos;    // Dónde estaba la cámara antes de acercarse
-    private Quaternion rotacionOjos;
-    private float tiempo = 1f;       // Lo que lleva de animación, de 0 a 1. Con 1 la cámara está quieta
+    private Vector3 posicionInicial;    // Dónde estaba lo que viaja antes de empezar
+    private Quaternion rotacionInicial;
+    private float tiempo = 1f;       // Lo que lleva de animación, de 0 a 1. Con 1 todo está quieto
     private bool acercandose;        // True al acercarse, false al volver
 
     private bool Viajando => tiempo < 1f;
@@ -39,8 +41,8 @@ public class VistaCercana : MonoBehaviour
     public void Acercar()
     {
         if (Viajando || Mirando) return;
-        posicionOjos = camara.position;
-        rotacionOjos = camara.rotation;
+        posicionInicial = queSeMueve.position;
+        rotacionInicial = queSeMueve.rotation;
         BloquearJugador(true);
         EmpezarViaje(true);
     }
@@ -66,15 +68,15 @@ public class VistaCercana : MonoBehaviour
     {
         tiempo = Mathf.Min(tiempo + Time.deltaTime / duracion, 1f);
         float avance = curva.Evaluate(tiempo);
-        ColocarCamara(acercandose ? avance : 1f - avance);
+        Colocar(acercandose ? avance : 1f - avance);
         if (!Viajando) Llegar();
     }
 
-    // 0 = en los ojos del jugador, 1 = en el punto de vista
-    private void ColocarCamara(float avance)
+    // 0 = en su sitio, 1 = en el destino
+    private void Colocar(float avance)
     {
-        camara.position = Vector3.Lerp(posicionOjos, puntoVista.position, avance);
-        camara.rotation = Quaternion.Slerp(rotacionOjos, puntoVista.rotation, avance);
+        queSeMueve.position = Vector3.Lerp(posicionInicial, destino.position, avance);
+        queSeMueve.rotation = Quaternion.Slerp(rotacionInicial, destino.rotation, avance);
     }
 
     // Al llegar suelta el ratón y avisa. Al volver a los ojos, el jugador recupera el control
@@ -86,7 +88,11 @@ public class VistaCercana : MonoBehaviour
             LiberarRaton(true);
             alLlegar.Invoke();
         }
-        else BloquearJugador(false);
+        else 
+        {
+            BloquearJugador(false);
+            alTerminarVuelta.Invoke();
+        }
     }
 
     // Mientras se mira de cerca el jugador no se mueve ni interactúa
