@@ -7,15 +7,19 @@ using UnityEngine.UI;
 // Candado con casillas que se cambian con flechas. Sirve para cualquier cerradura del juego
 public class PanelCandado : MonoBehaviour
 {
-    [SerializeField] Image[] casillas;              // La imagen de cada casilla de izq a der
-    [SerializeField] Sprite[] opciones;             // Lo que puede salir en cada casilla en orden
-    [SerializeField] int[] combinacion;             // La solución
-    [SerializeField] TMP_Text mensaje;              // El texto que aparece dependiendo del puzle
-    [SerializeField] PlayerMovement jugador;        // Se apagan mientras el candado está abierto
-    [SerializeField] PlayerInteraction interaccion; 
-    [SerializeField] int fallosParaBloquear = 3;
-    [SerializeField] float esperaBloqueo = 10f;     // Segundos de bloqueo
-    [SerializeField] UnityEvent alAbrir;            // Lo que pasa cuando aciertas la solución
+    [Header("Código")]
+    [SerializeField, Tooltip("La imagen de cada casilla, de izq a der")] Image[] casillas;
+    [SerializeField, Tooltip("Lo que puede salir en cada casilla, en orden")] Sprite[] opciones;            
+    [SerializeField, Tooltip("La solución, el número de opción de cada casilla, empezando en 0")] int[] combinacion;
+    [SerializeField, Tooltip("El texto que aparece dependiendo del puzle")] TMP_Text mensaje;
+
+    [Header("Fallos")]
+    [SerializeField, Tooltip("Fallos seguidos antes de bloquearse. Con 0 no se bloquea nunca")] int fallosParaBloquear = 3;
+    [SerializeField, Tooltip("Segundos que dura el bloqueo")] float esperaBloqueo = 10f;
+
+    [Header("Avisos")]
+    [SerializeField, Tooltip("Lo que pasa al acertar la solución")] private UnityEvent alAbrir;
+    [SerializeField, Tooltip("Lo que pasa al cerrar el panel, se acierte o no. Normalmente, que la cámara vuelva a los ojos")] private UnityEvent alCerrar;
 
     int[] elegidos;
     int fallos;
@@ -30,24 +34,18 @@ public class PanelCandado : MonoBehaviour
         Pintar();
     }
 
-    // La llama el objeto con el candado al pulsar E
+    // La llama la VistaCercana del objeto al llegar la cámara
     public void Abrir()
     {
         if (resuelto) return;
         gameObject.SetActive(true);
-        jugador.enabled = false;
-        interaccion.enabled = false;
-        Cursor.lockState = CursorLockMode.None; // Se habilita el ratón para cambiar las opciones de cada casilla
-        Cursor.visible = true;
     }
 
+    // Cierra el panel y avisa (con Esc o al acertar)
     public void Cerrar()
     {
         gameObject.SetActive(false);
-        jugador.enabled = true;
-        interaccion.enabled = true;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        alCerrar.Invoke();
     }
 
     // Solo se ejecuta con el panel de candado abierto

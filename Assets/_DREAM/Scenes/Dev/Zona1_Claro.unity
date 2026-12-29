@@ -275,6 +275,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: bdd88a6ddad742a4988352ff0714540d, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &17529821 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6473713259704356109, guid: b67aefc3876da684daa3493549d4144f, type: 3}
@@ -679,6 +682,7 @@ GameObject:
   - component: {fileID: 116621180}
   - component: {fileID: 116621179}
   - component: {fileID: 116621178}
+  - component: {fileID: 116621182}
   m_Layer: 0
   m_Name: Candado
   m_TagString: Untagged
@@ -718,9 +722,9 @@ MonoBehaviour:
   onInteract:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2069878872}
-        m_TargetAssemblyTypeName: PanelCandado, Assembly-CSharp
-        m_MethodName: Abrir
+      - m_Target: {fileID: 116621182}
+        m_TargetAssemblyTypeName: VistaCercana, Assembly-CSharp
+        m_MethodName: Acercar
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -807,6 +811,70 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 116621176}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &116621182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116621176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72dffa8d753f4da41ab7bc2dd63acbb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VistaCercana
+  queSeMueve: {fileID: 961739753}
+  destino: {fileID: 1829916041}
+  duracion: 0.6
+  curva:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  crosshair: {fileID: 1773346584}
+  jugador: {fileID: 713928429}
+  interaccion: {fileID: 961739755}
+  balanceo: {fileID: 961739754}
+  alLlegar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2069878872}
+        m_TargetAssemblyTypeName: PanelCandado, Assembly-CSharp
+        m_MethodName: Abrir
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  alVolver:
+    m_PersistentCalls:
+      m_Calls: []
+  alTerminarVuelta:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &134661393
 GameObject:
   m_ObjectHideFlags: 0
@@ -2012,6 +2080,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 20066f1efa7916e46892fb493ae7176a, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &351597535
 GameObject:
   m_ObjectHideFlags: 0
@@ -2797,6 +2868,7 @@ Transform:
   - {fileID: 1212914662}
   - {fileID: 358593930}
   - {fileID: 20308400}
+  - {fileID: 1829916041}
   m_Father: {fileID: 1519847046}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &399705132 stripped
@@ -4189,6 +4261,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 39dee7926677a4248947bb5b4d1649e6, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &555457643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6262,6 +6337,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 2faa6bd9d6ce2364b8a9ea999f0d305f, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &864084731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8915,6 +8993,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 70ff796c7d49daa44af7858d5141f879, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1108028668
 GameObject:
   m_ObjectHideFlags: 0
@@ -13489,6 +13570,7 @@ MonoBehaviour:
   panelPreguntaTirar: {fileID: 0}
   movimientoJugador: {fileID: 0}
   interaccionJugador: {fileID: 0}
+  bloqueadoAlEmpezar: 0
 --- !u!1 &1541816765
 GameObject:
   m_ObjectHideFlags: 0
@@ -15401,6 +15483,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd1b329f4b682734a91c777bb1a7e18c, type: 3}
+--- !u!1 &1829916040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1829916041}
+  m_Layer: 0
+  m_Name: Punto_VistaCandado
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1829916041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829916040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.043619405, y: 0, z: 0, w: 0.9990483}
+  m_LocalPosition: {x: 0, y: 1.05, z: -0.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 392738905}
+  m_LocalEulerAnglesHint: {x: 5, y: 0, z: 0}
 --- !u!1 &1832317481
 GameObject:
   m_ObjectHideFlags: 0
@@ -16146,6 +16259,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 3d6eec2de43a7f64c980725b99d2b022, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1936029654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16476,6 +16592,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 815e0ccef0cda0b44b9c2a95f8770133, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1983945658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16978,6 +17097,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Recoger
   inventario: {fileID: 1538510436}
   icono: {fileID: 21300000, guid: 2faa6bd9d6ce2364b8a9ea999f0d305f, type: 3}
+  alCoger:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2041759559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17235,8 +17357,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b5c0075777d7f8649901aa5d28bf0f9c, type: 3}
   combinacion: 030000000400000002000000
   mensaje: {fileID: 1670855426}
-  jugador: {fileID: 713928429}
-  interaccion: {fileID: 961739755}
   fallosParaBloquear: 0
   esperaBloqueo: 10
   alAbrir:
@@ -17253,6 +17373,21 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  alCerrar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 116621182}
+        m_TargetAssemblyTypeName: VistaCercana, Assembly-CSharp
+        m_MethodName: Volver
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &2069878873
 MonoBehaviour:
