@@ -40,7 +40,7 @@ public class Album : MonoBehaviour
     {
         panelAlbum.SetActive(false);
         avisoAlbumLleno.SetActive(false);
-        foreach (RawImage foto in fotosGuardadas) foto.enabled = false; // Los huecos vacíos no enseñan nada
+        foreach (RawImage foto in fotosGuardadas) foto.gameObject.SetActive(false); // Los huecos vacíos no enseñan nada
         panelVistaPrevia.SetActive(false);
         panelFotoAmpliada.SetActive(false);
         panelPreguntaTirar.SetActive(false);
@@ -177,10 +177,11 @@ public class Album : MonoBehaviour
         return null; // Álbum lleno
     }
 
+    // Enciende la foto con su marco
     private void ColocarEnHueco(RawImage hueco, Texture foto)
     {
         hueco.texture = foto;
-        hueco.enabled = true;
+        hueco.gameObject.SetActive(true);
     }
 
     // Mete en el hueco la foto que estaba esperando y quita el aviso de álbum lleno
@@ -196,7 +197,7 @@ public class Album : MonoBehaviour
     {
         Destroy(hueco.texture);
         hueco.texture = null;
-        hueco.enabled = false;
+        hueco.gameObject.SetActive(false);
     }
 
     private void DescartarFotoPendiente()
