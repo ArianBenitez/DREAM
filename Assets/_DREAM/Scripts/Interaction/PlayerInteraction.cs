@@ -110,6 +110,7 @@ public class PlayerInteraction : MonoBehaviour
         previousInteractable = currentInteractable;
 
         bool show = currentInteractable != null;
+        Puntero.Resaltar(show);
 
         if (show)
         {
@@ -122,6 +123,7 @@ public class PlayerInteraction : MonoBehaviour
     private void OnDisable()
     {
         previousInteractable = null;
+        Puntero.Resaltar(false);
         if (interactionPrompt != null) interactionPrompt.gameObject.SetActive(false);
     }
 }
