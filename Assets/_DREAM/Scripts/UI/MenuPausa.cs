@@ -7,6 +7,8 @@ public class MenuPausa : MonoBehaviour
 {
     [Header("Menú de pausa")]
     [SerializeField, Tooltip("El panel del menú de pausa. Empieza apagado")] private GameObject panelPausa;
+    [SerializeField, Tooltip("El menú con los botones. Se esconde mientras la libreta está abierta")] private GameObject panelMenu;
+    [SerializeField, Tooltip("La libreta de configuración. Empieza apagada")] private MenuConfiguracion menuConfiguracion;
     [SerializeField, Tooltip("La confirmación de si de verdad quieres salir del juego")] private GameObject panelPreguntaSalir;
     [SerializeField, Tooltip("La confirmación de si de verdad quieres reiniciar la partida")] private GameObject panelPreguntaReiniciar;
 
@@ -31,6 +33,7 @@ public class MenuPausa : MonoBehaviour
         panelPausa.SetActive(false);
         panelPreguntaSalir.SetActive(false);
         panelPreguntaReiniciar.SetActive(false);
+        menuConfiguracion.gameObject.SetActive(false);
         avisoPartidaGuardada.SetActive(false);
     }
 
@@ -57,6 +60,19 @@ public class MenuPausa : MonoBehaviour
     {
         avisoPartidaGuardada.SetActive(true);
         avisoRestante = duracionAviso;
+    }
+
+    // Botón Configuración
+    public void AbrirConfiguracion()
+    {
+        panelMenu.SetActive(false);
+        menuConfiguracion.Abrir();
+    }
+
+    // Se llama desde el Al Cerrar de la libreta
+    public void MostrarMenu()
+    {
+        panelMenu.SetActive(true);
     }
 
     // Botón Salir. Confirmación antes de cerrar el juego
@@ -95,11 +111,12 @@ public class MenuPausa : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // Un paso atrás con ESC cierra la pregunta que haya abierta o, si no hay ninguna, la pausa
+    // Un paso atrás con ESC cierra la pregunta que haya abierta, va atrás en la libreta o, si no hay nada, cierra la pausa
     private void Atras()
     {
         if (panelPreguntaSalir.activeSelf) CancelarSalir();
         else if (panelPreguntaReiniciar.activeSelf) CancelarReiniciar();
+        else if (menuConfiguracion.Abierta) menuConfiguracion.Atras();
         else CerrarPausa();
     }
 
