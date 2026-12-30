@@ -2565,6 +2565,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -165194596249927723, guid: 6a861a5dedf957b4ab43d1d38935d668, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f2aa66e5960eb7c4a9344d32e1c7c275, type: 2}
     - target: {fileID: 919132149155446097, guid: 6a861a5dedf957b4ab43d1d38935d668, type: 3}
       propertyPath: m_Name
       value: "Mod_SM_L\xE1mparaCocina"
@@ -3405,7 +3409,7 @@ PrefabInstance:
     - target: {fileID: 3426535459346094613, guid: 96f44a6e915a0af4e9ade2c0273ad9da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a451901f39cadf34a86cacbdcf4cb76f, type: 2}
+      objectReference: {fileID: 2100000, guid: 80203b11eb486c545b47b20c645a8481, type: 2}
     - target: {fileID: 5015231573641061041, guid: 96f44a6e915a0af4e9ade2c0273ad9da, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
