@@ -19,7 +19,7 @@ public class Mensajes : MonoBehaviour
     private void Update()
     {
         if (tiempoRestante <= 0f) return;
-        tiempoRestante -= Time.deltaTime;
+        tiempoRestante -= Time.unscaledDeltaTime; // Cuenta también con el juego en pausa
         if (tiempoRestante <= 0f) texto.enabled = false;
     }
 

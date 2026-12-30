@@ -9433,6 +9433,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7860936671940072811, guid: 076446731913b4d4188e27732049932a, type: 3}
+      propertyPath: movimientoJugador
+      value: 
+      objectReference: {fileID: 713928429}
+    - target: {fileID: 7860936671940072811, guid: 076446731913b4d4188e27732049932a, type: 3}
+      propertyPath: interaccionJugador
+      value: 
+      objectReference: {fileID: 961739755}
     - target: {fileID: 8843383882922394140, guid: 076446731913b4d4188e27732049932a, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
