@@ -9859,9 +9859,26 @@ MonoBehaviour:
   spriteNormal: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   medidaNormal: 8
   colorNormal: {r: 1, g: 1, b: 1, a: 0.7}
-  spriteMirando: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  medidaMirando: 20
+  frames:
+  - {fileID: 21300000, guid: 1357ebb2066e58c4f909ebdb49ba0307, type: 3}
+  - {fileID: 21300000, guid: 83f60ec430576b64ea8e9e18b0e24833, type: 3}
+  - {fileID: 21300000, guid: a83480b8c64bcc746ae8c3f5565f53b8, type: 3}
+  - {fileID: 21300000, guid: 747754cdf0db0484fb9656dbe17ba579, type: 3}
+  - {fileID: 21300000, guid: f4f24b3c87d01f14abed46ceb1721b73, type: 3}
+  - {fileID: 21300000, guid: d60385e5bf1ab094b83596de13b52943, type: 3}
+  - {fileID: 21300000, guid: 34644c0b9bc60944e8d7cd352ebc3af8, type: 3}
+  - {fileID: 21300000, guid: 8e54c83d9e882e74fbb65a4afff1de91, type: 3}
+  - {fileID: 21300000, guid: 19817ff6eb80fb64eb9c0e18063211e7, type: 3}
+  - {fileID: 21300000, guid: c183e7eb770ccb5489afdc5a71fd6db7, type: 3}
+  - {fileID: 21300000, guid: c73d3be84779e9348b60636fb23f7c6f, type: 3}
+  - {fileID: 21300000, guid: 7b1faf8de82d84c48849c1fcc0f76e0f, type: 3}
+  - {fileID: 21300000, guid: 09d0e66219dda0049a2d7915577fadda, type: 3}
+  - {fileID: 21300000, guid: 5e2fc079134795a4dbef480b726466da, type: 3}
+  - {fileID: 21300000, guid: 636317bbc9301d1499c854799355cef7, type: 3}
+  - {fileID: 21300000, guid: 324aa5ffff196d0428062bff95dfaa61, type: 3}
+  medidaMirando: 40
   colorMirando: {r: 1, g: 1, b: 1, a: 1}
+  duracion: 0.4
 --- !u!1 &9222047671878210108
 GameObject:
   m_ObjectHideFlags: 0
