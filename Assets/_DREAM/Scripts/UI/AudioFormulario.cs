@@ -14,7 +14,7 @@ public class AudioFormulario : MonoBehaviour
         musica.Play();
         ordenador.clip = arranque;
         ordenador.Play();
-        Invoke(nameof(zumbido), arranque.length);
+        Invoke(nameof(Zumbido), arranque.length);
 
         // Todos los botones del formulario suenan al pulsarlos.
         foreach (Button boton in GetComponentsInChildren<Button>(true))

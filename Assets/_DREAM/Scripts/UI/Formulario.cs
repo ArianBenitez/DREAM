@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 // Va en Monitor. Enseña las pantallas de una en una y recibe los botones de Siguiente, Atrás y Terminar.
 public class Formulario : MonoBehaviour
@@ -7,6 +8,7 @@ public class Formulario : MonoBehaviour
     [SerializeField] GameObject[] pantallas; // en orden: Anuncia, Bienvenida, Preguntas_1 a 4
     int actual;
     [SerializeField] AudioFormulario audioFormulario;
+    [SerializeField, Tooltip("Lo que pasa al terminar con todo respondido")] UnityEvent alTerminar;
 
     void Start() => Mostrar(0);
 
@@ -26,6 +28,7 @@ public class Formulario : MonoBehaviour
         if (!PantallaRespondida()) { audioFormulario.Error(); return; }
         foreach (Pregunta p in GetComponentsInChildren<Pregunta>(true)) //true incluye pantallas ocultas
             Debug.Log(p.name + ": " + (p.Elegida == 0 ? "A" : "B"));
+        alTerminar.Invoke();
     }
 
     // Activa la pantalla pedida y oculta las demás.
