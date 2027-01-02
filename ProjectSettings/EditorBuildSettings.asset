@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_DREAM/Scenes/Game/Menu_Inicio.unity
+    guid: d9d9243e7a3bf6b41b4a43d5495f95b5
+  - enabled: 1
     path: Assets/_DREAM/Scenes/Dev/Menu_Prototipos.unity
     guid: 31de34ff567324748870f0240cb4acaa
   - enabled: 1
