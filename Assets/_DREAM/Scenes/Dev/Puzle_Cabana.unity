@@ -310,7 +310,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4730331283285499043, guid: ad239dda7b48d4b4fae6a46417ff8093, type: 3}
+  - {fileID: 2100000, guid: 86f3389ee6d57504a9fe5fc82f5269a8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2565,10 +2565,6 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
-    - target: {fileID: -165194596249927723, guid: 6a861a5dedf957b4ab43d1d38935d668, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: f2aa66e5960eb7c4a9344d32e1c7c275, type: 2}
     - target: {fileID: 919132149155446097, guid: 6a861a5dedf957b4ab43d1d38935d668, type: 3}
       propertyPath: m_Name
       value: "Mod_SM_L\xE1mparaCocina"
@@ -4431,6 +4427,7 @@ MonoBehaviour:
   altoFoto: 638
   altoVentanaVisor: 985
   album: {fileID: 1538510438}
+  distanciaFoto: 6
 --- !u!114 &961739757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7665,7 +7662,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4730331283285499043, guid: ad239dda7b48d4b4fae6a46417ff8093, type: 3}
+  - {fileID: 2100000, guid: 86f3389ee6d57504a9fe5fc82f5269a8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8032,7 +8029,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 4730331283285499043, guid: ad239dda7b48d4b4fae6a46417ff8093, type: 3}
+  - {fileID: 2100000, guid: 86f3389ee6d57504a9fe5fc82f5269a8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

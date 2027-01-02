@@ -3,7 +3,47 @@ guid: 54fa24d0ad35d9e47aa5ce0b71d05899
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Amarillo
+    second: {fileID: 2100000, guid: ce05415cedfaa934fa5835e543c30cfc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Crema
+    second: {fileID: 2100000, guid: 930fa929706d28a4aaa5667d4bf50309, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Cristal
+    second: {fileID: 2100000, guid: 8f9d7e2689b1ca1469605cd2fb2a8a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Gris
+    second: {fileID: 2100000, guid: 726e6cb9c72603a4489d44ac81c69c22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Gris_Oscuro
+    second: {fileID: 2100000, guid: e77b2daaa06c815468dd389b44d6017d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Negro
+    second: {fileID: 2100000, guid: 2b3a2c60e656aba49ad405db2d879279, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Negro_Mate
+    second: {fileID: 2100000, guid: 24484d4675cef924e882d31b6b291f47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PS_Rojo
+    second: {fileID: 2100000, guid: 6fbe93f446fe2a945b2e54eb3dfa8bf6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

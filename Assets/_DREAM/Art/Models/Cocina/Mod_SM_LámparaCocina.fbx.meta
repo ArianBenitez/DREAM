@@ -3,7 +3,22 @@ guid: 6a861a5dedf957b4ab43d1d38935d668
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LampCocina_Bombilla
+    second: {fileID: 2100000, guid: 9b3438ed9ce360742997ea955a277496, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LampCocina_Pantalla
+    second: {fileID: 2100000, guid: 94306fb04786a824c8069d355a508197, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_LampCocina_Soporte
+    second: {fileID: 2100000, guid: bf5d83c182c28814ca668e7627250b5c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

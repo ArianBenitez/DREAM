@@ -3,7 +3,17 @@ guid: ab2827f097d5919488108b2049dd30ee
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Escobilla
+    second: {fileID: 2100000, guid: da1f0bc7e852a004893809a444584044, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Escobilla_Mango
+    second: {fileID: 2100000, guid: 4f64622e2aeb6c644b01afae4d7db856, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

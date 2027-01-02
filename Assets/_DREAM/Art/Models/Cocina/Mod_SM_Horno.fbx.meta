@@ -3,7 +3,22 @@ guid: 7f2aec50c7f1445458f6d57db31c0156
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Horno_Cuerpo
+    second: {fileID: 2100000, guid: 96cc471fa427bef42bba07b265f7074d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Horno_Metal
+    second: {fileID: 2100000, guid: cb61725b75e2e2e4db80f19ba022f4e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Horno_Negro
+    second: {fileID: 2100000, guid: 690359ed17270084085801cf6e15fe65, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

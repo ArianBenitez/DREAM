@@ -3,7 +3,27 @@ guid: 374d480631210b64ea79ce96ba14f5ad
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lampara_Base
+    second: {fileID: 2100000, guid: 4777ddf3e2febed4da6834eb25a18b9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lampara_Estructura
+    second: {fileID: 2100000, guid: 4b95a2240e35b4e4091766f120d0f657, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lampara_Flecos
+    second: {fileID: 2100000, guid: 9b1e399536ed06b49ab998f0ce83f00a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lampara_Pantalla
+    second: {fileID: 2100000, guid: a21c1f8526d0b754da6393229fe3ab3b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
