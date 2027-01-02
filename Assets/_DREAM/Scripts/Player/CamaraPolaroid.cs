@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-
 // Va en la cámara del jugador. Con el clic derecho mantenido se apunta con la polaroid, 
 // sale el marco del visor y la cámara dibuja también la capa oculta
 public class CamaraPolaroid : MonoBehaviour
@@ -18,11 +17,13 @@ public class CamaraPolaroid : MonoBehaviour
     [SerializeField] private float duracionFlash = 0.25f; // Segundos que tarda en desaparecer
     [SerializeField, Tooltip("Segundos que hay que esperar entre una foto y la siguiente")] private float recarga = 1f;
     [SerializeField, Tooltip("Marcado: Al andar se baja la cámara. Sin marcar: Apuntando no se puede andar")] private bool bajarAlMoverse = false;
+
     [Header("Foto")]
     [SerializeField, Tooltip("Ancho de la foto en píxeles")] private int anchoFoto = 676;
     [SerializeField, Tooltip("Alto de la foto en píxeles")] private int altoFoto = 638;
     [SerializeField, Tooltip("Alto en píxeles de la ventana transparente del visor")] private float altoVentanaVisor = 985f;
     [SerializeField, Tooltip("Donde se guardan las fotos. Sin álbum, la foto se hace pero no se guarda")] private Album album;
+    [SerializeField, Tooltip("Metros a los que se puede fotografiar un objeto oculto")] private float distanciaFoto = 6f;
 
     private bool apuntando;
     private float flashRestante; // lo que le queda al flash
@@ -78,6 +79,18 @@ public class CamaraPolaroid : MonoBehaviour
 
         if (flash != null) flashRestante = duracionFlash;
         recargaRestante = recarga;
+        FotografiarObjeto();
+    }
+
+    // Si en el centro de la foto hay un objeto de la capa oculta, hace su On Interact
+    private void FotografiarObjeto()
+    {
+        Transform ojo = camara.transform;
+        if (!Physics.Raycast(ojo.position, ojo.forward, out RaycastHit golpe, distanciaFoto)) return;
+
+        // Sin mirar la capa, al fotografiar una puerta también se abriría
+        bool oculto = (capaOculta.value & (1 << golpe.collider.gameObject.layer)) != 0;
+        if (oculto && golpe.collider.TryGetComponent(out Interactable objeto)) objeto.Interact();
     }
 
     // La cámara se dibuja una vez en una textura nueva

@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: "Assets/_DREAM/Scenes/Dev/Zona2_Caba\xF1a.unity"
     guid: c6d4689430616494296c0d16a0f8f998
+  - enabled: 1
+    path: Assets/_DREAM/Scenes/Game/Final.unity
+    guid: 679fe731fb52c2246b296dbcd17bb498
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
